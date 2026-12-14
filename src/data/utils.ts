@@ -27,14 +27,6 @@ export const links: { href: string; text: string }[] = [
 	{ href: "/projects/", text: "Projects" },
 ];
 
-export function sortByDateDesc<T extends { data: { pubDate: Date } }>(
-	posts: T[],
-) {
-	return posts.toSorted(
-		(a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-	);
-}
-
 export function sortProjectsByDate(projects: CollectionEntry<"projects">[]) {
 	return projects.toSorted((a, b) => {
 		if (a.data.publishDate && b.data.publishDate) {
@@ -141,26 +133,3 @@ export const getStatusStyles = (status: string): string => {
 			return chip("neutral");
 	}
 };
-
-/* ------------------------------------------------------------------
-   Post relationships
-   ------------------------------------------------------------------ */
-
-type BlogPost = CollectionEntry<"blog">;
-
-/**
- * Previous (older) and next (newer) post relative to `currentId`, based on
- * the same newest-first ordering the listings use.
- */
-export function getAdjacentPosts(posts: BlogPost[], currentId: string) {
-	const sorted = sortByDateDesc(posts);
-	const index = sorted.findIndex((post) => post.id === currentId);
-
-	if (index === -1) return { prev: undefined, next: undefined };
-
-	return {
-		// `sorted` runs newest -> oldest, so the following entry is the older one.
-		prev: sorted[index + 1],
-		next: sorted[index - 1],
-	};
-}

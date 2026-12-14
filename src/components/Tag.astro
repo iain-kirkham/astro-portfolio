@@ -1,0 +1,26 @@
+---
+import { tagUrl } from "src/data/posts";
+import { getTagStyles } from "src/data/utils";
+
+interface Props {
+	name: string;
+	/**
+	 * Link to the tag's listing page, shown as `#name`. Only blog tags have a
+	 * listing; project technologies render as plain labels.
+	 */
+	linked?: boolean;
+}
+
+const { name, linked = false } = Astro.props;
+const styles = getTagStyles(name);
+---
+
+{
+  linked ? (
+    <a href={tagUrl(name)} class={`no-underline hover:brightness-110 ${styles}`}>
+      #{name}
+    </a>
+  ) : (
+    <span class={styles}>{name}</span>
+  )
+}

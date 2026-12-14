@@ -1,6 +1,7 @@
 ---
+import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { dateOptions, getStatusStyles, getTagStyles } from "src/data/utils";
+import { dateOptions, getStatusStyles } from "src/data/utils";
 
 const { frontmatter } = Astro.props;
 ---
@@ -73,7 +74,7 @@ const { frontmatter } = Astro.props;
         frontmatter.technologies && frontmatter.technologies.length > 0 && (
           <div class="flex flex-wrap gap-2 mt-5">
             {frontmatter.technologies.map((tech: string) => (
-              <span class={getTagStyles(tech)}>{tech}</span>
+              <Tag name={tech} />
             ))}
           </div>
         )

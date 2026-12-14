@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
 import BlogPost from "@components/BlogPost.astro";
 import { VisitorCount } from "@components/VisitorCount.tsx";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { sortByDateDesc } from "src/data/utils";
+import { getPosts } from "src/data/posts";
 
-const allPosts = await getCollection("blog");
-const sortedPosts = sortByDateDesc(allPosts);
+const posts = await getPosts();
 const pageTitle = "Blog";
 ---
 
@@ -25,13 +23,8 @@ const pageTitle = "Blog";
 
   <ul class="grid gap-4 sm:grid-cols-2 pb-12">
     {
-      sortedPosts.map((post) => (
-        <BlogPost
-          url={`/blog/${post.id}/`}
-          title={post.data.title}
-          description={post.data.description}
-          date={post.data.pubDate}
-        />
+      posts.map((post) => (
+        <BlogPost post={post} />
       ))
     }
   </ul>

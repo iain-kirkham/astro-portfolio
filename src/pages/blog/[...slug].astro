@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import PostFooter from "@components/PostFooter.astro";
 import Prose from "@components/Prose.astro";
 import MarkdownPostLayout from "@layouts/MarkdownPostLayout.astro";
-import { getAdjacentPosts } from "src/data/utils";
+import { getAdjacentPosts } from "src/data/posts";
 
 export const prerender = true;
 
@@ -11,14 +11,14 @@ export async function getStaticPaths() {
 	const posts = await getCollection("blog");
 	return posts.map((post) => ({
 		params: { slug: post.id },
-		props: { post, posts },
+		props: { post },
 	}));
 }
 
-const { post, posts } = Astro.props;
+const { post } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 
-const { prev, next } = getAdjacentPosts(posts, post.id);
+const { prev, next } = await getAdjacentPosts(post.id);
 ---
 
 <MarkdownPostLayout

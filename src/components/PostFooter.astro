@@ -1,9 +1,9 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import type { Post } from "src/data/posts";
 
 interface Props {
-	prev?: CollectionEntry<"blog">;
-	next?: CollectionEntry<"blog">;
+	prev?: Post;
+	next?: Post;
 }
 
 const { prev, next } = Astro.props;
@@ -17,7 +17,7 @@ const { prev, next } = Astro.props;
     >
       {next ? (
         <a
-          href={`/blog/${next.id}/`}
+          href={next.url}
           class="group rounded-sm border border-border p-4 no-underline transition-colors hover:border-accent"
         >
           <span class="meta text-muted">&larr; Newer</span>
@@ -31,7 +31,7 @@ const { prev, next } = Astro.props;
 
       {prev && (
         <a
-          href={`/blog/${prev.id}/`}
+          href={prev.url}
           class="group rounded-sm border border-border p-4 no-underline transition-colors hover:border-accent sm:text-right"
         >
           <span class="meta text-muted">Older &rarr;</span>
