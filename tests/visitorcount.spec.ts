@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const API_POST_URL = "https://nfx6fa3mni.execute-api.eu-west-2.amazonaws.com/";
 const BLOG_PAGE_URL = "https://iainkirkham.dev/blog";

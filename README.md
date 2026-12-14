@@ -32,8 +32,8 @@ For backend and infrastructure code, see the [backend repository](https://github
 
 ## Requirements
 
-* **[Node.js](https://nodejs.org/en):** Version 22.x or higher.
-* **[pnpm](https://pnpm.io/installation):** Package manager for JavaScript.
+- **[Node.js](https://nodejs.org/en):** Version 22.x or higher.
+- **[pnpm](https://pnpm.io/installation):** Package manager for JavaScript.
 
 ## Setup and Installation
 
