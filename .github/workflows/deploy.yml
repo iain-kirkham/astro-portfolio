@@ -5,7 +5,6 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
-# Never run two deploys at once; a newer push waits for the current one.
 concurrency:
   group: deploy-production
   cancel-in-progress: false

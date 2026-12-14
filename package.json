@@ -21,6 +21,7 @@
 		"@astrojs/mdx": "^8.2.0",
 		"@astrojs/react": "^7.1.10",
 		"@astrojs/rss": "^4.0.20",
+		"@astrojs/sitemap": "^3.7.8",
 		"@astrojs/ts-plugin": "^1.11.1",
 		"@playform/compress": "^0.2.5",
 		"@playform/inline": "^0.1.4",

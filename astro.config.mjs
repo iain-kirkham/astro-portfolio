@@ -2,6 +2,7 @@ import cloudflare from "@astrojs/cloudflare";
 import { satteri } from "@astrojs/markdown-satteri";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import expressiveCode from "astro-expressive-code";
@@ -42,6 +43,11 @@ export default defineConfig({
 	site: SITE,
 	base: "/",
 
+	redirects: {
+		// @astrojs/sitemap writes sitemap-index.xml; crawlers still try sitemap.xml.
+		"/sitemap.xml": "/sitemap-index.xml",
+	},
+
 	integrations: [
 		// Renders ```mermaid fences client-side. autoTheme follows the
 		// data-theme attribute that the theme scripts mirror onto <html>.
@@ -58,6 +64,7 @@ export default defineConfig({
 
 		mdx(),
 		react(),
+		sitemap(),
 	],
 
 	markdown: {
