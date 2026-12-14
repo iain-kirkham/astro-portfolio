@@ -1,8 +1,9 @@
 ---
 import type { Heading } from "@components/TableOfContents.astro";
 import TableOfContents from "@components/TableOfContents.astro";
+import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { dateOptions, getTagStyles } from "src/data/utils";
+import { dateOptions } from "src/data/utils";
 
 interface Props {
 	frontmatter: {
@@ -37,11 +38,7 @@ const { frontmatter, minutesRead, headings } = Astro.props;
 
       <div class="flex flex-wrap gap-2 mt-5">
         {
-          frontmatter.tags.map((tag: string) => (
-            <a href={`/tags/${tag}`} class={`no-underline ${getTagStyles(tag)}`}>
-              #{tag}
-            </a>
-          ))
+          frontmatter.tags.map((tag: string) => <Tag name={tag} linked />)
         }
       </div>
     </header>

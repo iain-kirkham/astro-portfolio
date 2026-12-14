@@ -1,6 +1,7 @@
 ---
 import Card from "@components/Card.astro";
-import { dateOptions, getStatusStyles, getTagStyles } from "src/data/utils";
+import Tag from "@components/Tag.astro";
+import { dateOptions, getStatusStyles } from "src/data/utils";
 
 interface Props {
 	title: string;
@@ -54,7 +55,7 @@ const {
     technologies.length > 0 && (
       <div class="flex flex-wrap gap-2 mb-4">
         {technologies.map((tech) => (
-          <span class={getTagStyles(tech)}>{tech}</span>
+          <Tag name={tech} />
         ))}
       </div>
     )

@@ -1,10 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { getTagStyles } from "src/data/utils";
+import { getTags } from "src/data/posts";
 
-const allPosts = await getCollection("blog");
-const tags = [...new Set(allPosts.flatMap((post) => post.data.tags))].sort();
+const tags = await getTags();
 const pageTitle = "Tag Index";
 ---
 
@@ -12,16 +11,7 @@ const pageTitle = "Tag Index";
   <section class="py-12">
     <h1>Tags</h1>
     <div class="flex flex-wrap gap-2 mt-6">
-      {
-        tags.map((tag) => (
-          <a
-            href={`/tags/${tag}`}
-            class={`no-underline hover:brightness-110 ${getTagStyles(tag)}`}
-          >
-            #{tag}
-          </a>
-        ))
-      }
+      {tags.map((tag) => <Tag name={tag.name} linked />)}
     </div>
   </section>
 </BaseLayout>

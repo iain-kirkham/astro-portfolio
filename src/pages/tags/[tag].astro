@@ -1,48 +1,32 @@
 ---
-import { getCollection } from "astro:content";
 import BlogPost from "@components/BlogPost.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { sortByDateDesc } from "src/data/utils";
+import { getTags, type Tag } from "src/data/posts";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-	const allPosts = await getCollection("blog");
-	const uniqueTags = [...new Set(allPosts.flatMap((post) => post.data.tags))];
-
-	return uniqueTags.map((tag) => {
-		const filteredPosts = allPosts.filter((post) =>
-			post.data.tags.includes(tag),
-		);
-		return {
-			params: { tag },
-			props: { posts: filteredPosts },
-		};
-	});
+	const tags = await getTags();
+	return tags.map((tag) => ({
+		params: { tag: tag.name },
+		props: { tag },
+	}));
 }
 
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+interface Props {
+	tag: Tag;
+}
 
-const sortedPosts = sortByDateDesc(posts);
+const { tag } = Astro.props;
 ---
 
-<BaseLayout pageTitle={tag}>
+<BaseLayout pageTitle={tag.name}>
   <section class="py-12">
     <p class="meta text-muted">Tagged</p>
-    <h1>#{tag}</h1>
+    <h1>#{tag.name}</h1>
 
     <ul class="grid gap-4 sm:grid-cols-2 mt-6">
-      {
-        sortedPosts.map((post) => (
-          <BlogPost
-            url={`/blog/${post.id}/`}
-            title={post.data.title}
-            description={post.data.description}
-            date={post.data.pubDate}
-          />
-        ))
-      }
+      {tag.posts.map((post) => <BlogPost post={post} />)}
     </ul>
   </section>
 </BaseLayout>
