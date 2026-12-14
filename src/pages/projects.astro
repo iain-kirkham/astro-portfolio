@@ -1,11 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import ProjectCard from "@components/ProjectCard.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { sortProjectsByDate } from "src/data/utils";
+import { getProjects } from "src/data/projects";
 
-const allProjects = await getCollection("projects");
-const sortedProjects = sortProjectsByDate(allProjects);
+const projects = await getProjects();
 
 const pageTitle = "Projects";
 ---
@@ -15,11 +13,11 @@ const pageTitle = "Projects";
     <h1>My Projects</h1>
 
     {
-      sortedProjects.length === 0 ? (
+      projects.length === 0 ? (
         <p class="text-muted">No projects found yet. Please check back later.</p>
       ) : (
         <ul class="grid gap-4 sm:grid-cols-2 mt-6">
-          {sortedProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard
               title={project.data.title}
               description={project.data.description}

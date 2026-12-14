@@ -1,7 +1,7 @@
 ---
 import Card from "@components/Card.astro";
+import FormattedDate from "@components/FormattedDate.astro";
 import type { Post } from "src/data/posts";
-import { dateOptions } from "src/data/utils";
 
 interface Props {
 	post: Post;
@@ -13,9 +13,7 @@ const { title, description, pubDate: date } = post.data;
 
 <Card href={post.url}>
   <p class="meta text-muted">
-    <time datetime={date.toISOString()}>
-      {date.toLocaleDateString("en-GB", dateOptions)}
-    </time>
+    <FormattedDate date={date} />
   </p>
   <h3 class="font-sans text-lg font-bold mt-2 text-heading group-hover:text-accent transition-colors">
     {title}
