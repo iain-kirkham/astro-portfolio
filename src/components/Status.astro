@@ -1,0 +1,12 @@
+---
+import { getStatusStyles } from "src/data/chips";
+import type { ProjectStatus } from "src/data/projects";
+
+interface Props {
+	status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+---
+
+<span class={getStatusStyles(status)}>{status}</span>

@@ -1,16 +1,21 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Prose from "@components/Prose.astro";
 import ProjectLayout from "@layouts/ProjectLayout.astro";
+import { getProjects, type Project } from "src/data/projects";
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-	const projects = await getCollection("projects");
+	const projects = await getProjects();
 	return projects.map((project) => ({
 		params: { slug: project.id },
 		props: { project },
 	}));
+}
+
+interface Props {
+	project: Project;
 }
 
 const { project } = Astro.props;
