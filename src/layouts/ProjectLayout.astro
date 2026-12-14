@@ -1,7 +1,8 @@
 ---
+import FormattedDate from "@components/FormattedDate.astro";
 import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { dateOptions, getStatusStyles } from "src/data/utils";
+import { getStatusStyles } from "src/data/chips";
 
 const { frontmatter } = Astro.props;
 ---
@@ -17,9 +18,7 @@ const { frontmatter } = Astro.props;
         {
           frontmatter.publishDate && (
             <p class="meta text-muted">
-              <time datetime={frontmatter.publishDate.toISOString()}>
-                {frontmatter.publishDate.toLocaleDateString("en-GB", dateOptions)}
-              </time>
+              <FormattedDate date={frontmatter.publishDate} />
             </p>
           )
         }

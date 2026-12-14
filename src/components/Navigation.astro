@@ -1,5 +1,5 @@
 ---
-import { links } from "src/data/utils";
+import { navLinks } from "src/data/site";
 
 interface Props {
 	/** "bar" is the desktop header row; "panel" is the mobile overlay list. */
@@ -8,7 +8,7 @@ interface Props {
 
 const { variant = "bar" } = Astro.props;
 
-// Compare on a trailing-slash-normalised form: `links` uses "/blog/" but the
+// Compare on a trailing-slash-normalised form: `navLinks` uses "/blog/" but the
 // dev server serves "/blog", which otherwise never matches.
 const withSlash = (path: string) => (path.endsWith("/") ? path : `${path}/`);
 
@@ -25,7 +25,7 @@ const isActive = (href: string) => {
 {
 	variant === "bar" ? (
 		<div class="flex items-center gap-1">
-			{links.map((link) => {
+			{navLinks.map((link) => {
 				const active = isActive(link.href);
 				return (
 					<a
@@ -44,7 +44,7 @@ const isActive = (href: string) => {
 		</div>
 	) : (
 		<ul class="flex flex-col">
-			{links.map((link, i) => {
+			{navLinks.map((link, i) => {
 				const active = isActive(link.href);
 				return (
 					<li class="menu-item border-b border-border" style={`--i:${i + 1}`}>

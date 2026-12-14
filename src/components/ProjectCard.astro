@@ -1,7 +1,8 @@
 ---
 import Card from "@components/Card.astro";
+import FormattedDate from "@components/FormattedDate.astro";
 import Tag from "@components/Tag.astro";
-import { dateOptions, getStatusStyles } from "src/data/utils";
+import { getStatusStyles } from "src/data/chips";
 
 interface Props {
 	title: string;
@@ -31,9 +32,7 @@ const {
     {
       publishDate && (
         <p class="meta text-muted">
-          <time datetime={publishDate.toISOString()}>
-            {publishDate.toLocaleDateString("en-GB", dateOptions)}
-          </time>
+          <FormattedDate date={publishDate} />
         </p>
       )
     }

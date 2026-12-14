@@ -1,9 +1,9 @@
 ---
+import FormattedDate from "@components/FormattedDate.astro";
 import type { Heading } from "@components/TableOfContents.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { dateOptions } from "src/data/utils";
 
 interface Props {
 	frontmatter: {
@@ -27,9 +27,7 @@ const { frontmatter, minutesRead, headings } = Astro.props;
       </h1>
 
       <p class="meta mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-muted">
-        <time datetime={frontmatter.pubDate.toISOString()}>
-          {frontmatter.pubDate.toLocaleDateString("en-GB", dateOptions)}
-        </time>
+        <FormattedDate date={frontmatter.pubDate} />
         <span aria-hidden="true">&middot;</span>
         <span>{minutesRead}</span>
       </p>
