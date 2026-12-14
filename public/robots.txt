@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://iainkirkham.dev/sitemap-index.xml
