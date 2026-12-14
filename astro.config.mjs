@@ -44,8 +44,6 @@ export default defineConfig({
 	base: "/",
 
 	redirects: {
-		// Old Next.js route; contact links now live in the header and footer.
-		"/contact": "/about",
 		// @astrojs/sitemap writes sitemap-index.xml; crawlers still try sitemap.xml.
 		"/sitemap.xml": "/sitemap-index.xml",
 	},
