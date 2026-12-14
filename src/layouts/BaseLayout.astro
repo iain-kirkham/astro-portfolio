@@ -54,6 +54,8 @@ const containerClass = width === "wide" ? "max-w-6xl" : "max-w-4xl";
             ? "dark"
             : "light");
         document.documentElement.classList.toggle("dark", theme === "dark");
+        // astro-mermaid reads data-theme to pick the diagram theme.
+        document.documentElement.dataset.theme = theme;
         localStorage.setItem("theme", theme);
       })();
     </script>
