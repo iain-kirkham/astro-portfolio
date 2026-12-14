@@ -56,6 +56,8 @@
       document.head.appendChild(css);
 
       document.documentElement.classList.toggle("dark", dark);
+      // astro-mermaid watches data-theme to redraw diagrams.
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
       localStorage.setItem("theme", dark ? "dark" : "light");
 
       // Force a reflow so the suppression applies before it is removed.

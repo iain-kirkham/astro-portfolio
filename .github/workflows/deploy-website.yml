@@ -18,7 +18,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: 'pnpm'
+          cache: "pnpm"
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -44,7 +44,7 @@ jobs:
         env:
           # rehype-mermaid uses Playwright to render diagrams during build
           # This ensures it runs in headless mode in CI
-          PLAYWRIGHT_HEADLESS: 'true'
+          PLAYWRIGHT_HEADLESS: "true"
       - name: Deploy to S3
         run: aws s3 sync --delete --size-only ./dist/ s3://${{ secrets.BUCKET_ID }}
       - name: Create CloudFront invalidation

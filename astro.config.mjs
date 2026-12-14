@@ -1,65 +1,68 @@
-import mdx from "@astrojs/mdx";
-import expressiveCode from "astro-expressive-code";
-import {defineConfig} from "astro/config";
-import {FontaineTransform} from "fontaine";
-import tailwindcss from "@tailwindcss/vite";
-import {satteri} from "@astrojs/markdown-satteri";
-import react from "@astrojs/react";
-import mermaid from "astro-mermaid";
-
-import {satteriReadingTime} from "./src/plugins/satteri-reading-time.mjs";
-import {headingIdsPlugin} from "./src/plugins/satteri-heading-ids.mjs";
-import {externalLinksPlugin} from "./src/plugins/satteri-external-links.mjs";
-
-
 import cloudflare from "@astrojs/cloudflare";
+import { satteri } from "@astrojs/markdown-satteri";
+import mdx from "@astrojs/mdx";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
+import expressiveCode from "astro-expressive-code";
+import mermaid from "astro-mermaid";
+import { FontaineTransform } from "fontaine";
+import { externalLinksPlugin } from "./src/plugins/satteri-external-links.mjs";
+import { headingIdsPlugin } from "./src/plugins/satteri-heading-ids.mjs";
+import { satteriReadingTime } from "./src/plugins/satteri-reading-time.mjs";
 
-
-const SITE = "https://test.iainkirkham.dev";
+const SITE = "https://iainkirkham.dev";
 
 const satteriConfig = satteri({
-    hastPlugins: [
-        headingIdsPlugin,
-        externalLinksPlugin({siteHostname: new URL(SITE).hostname}),
-    ],
-    mdastPlugins: [
-        satteriReadingTime,
-    ],
+	hastPlugins: [
+		headingIdsPlugin,
+		externalLinksPlugin({ siteHostname: new URL(SITE).hostname }),
+	],
+	mdastPlugins: [satteriReadingTime],
 });
 
 export default defineConfig({
-    vite: {
-        plugins: [
-            tailwindcss(),
-            FontaineTransform.vite({
-                fallbacks: ["Arial"],
-                resolvePath: (id) => new URL(`./public${id}`, import.meta.url),
-            }),
-        ],
-        resolve: {
-            alias: {
-                "@components/*": "src/components/*",
-                "@layouts/*": "src/layouts/*",
-                "@styles/*": "src/styles/*",
-            },
-        },
-    },
+	vite: {
+		plugins: [
+			tailwindcss(),
+			FontaineTransform.vite({
+				fallbacks: ["Arial"],
+				resolvePath: (id) => new URL(`./public${id}`, import.meta.url),
+			}),
+		],
+		resolve: {
+			alias: {
+				"@components/*": "src/components/*",
+				"@layouts/*": "src/layouts/*",
+				"@styles/*": "src/styles/*",
+			},
+		},
+	},
 
-    site: SITE,
-    base: "/",
+	site: SITE,
+	base: "/",
 
-    integrations: [
-        mermaid(),
-        // Options live in ec.config.mjs; passing them here would override it.
-        expressiveCode(),
+	integrations: [
+		// Renders ```mermaid fences client-side. autoTheme follows the
+		// data-theme attribute that the theme scripts mirror onto <html>.
+		mermaid({
+			enableLog: false,
+			mermaidConfig: {
+				// Mermaid 12 changed the default layout and look; keep the previous ones.
+				layout: "dagre",
+				look: "classic",
+			},
+		}),
+		// Options live in ec.config.mjs; passing them here would override it.
+		expressiveCode(),
 
-        mdx(),
-        react(),
-    ],
+		mdx(),
+		react(),
+	],
 
-    markdown: {
-        processor: satteriConfig,
-    },
-    adapter: cloudflare(),
-    output: "server"
+	markdown: {
+		processor: satteriConfig,
+	},
+	adapter: cloudflare(),
+	output: "server",
 });
