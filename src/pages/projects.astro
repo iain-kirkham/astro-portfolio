@@ -3,6 +3,9 @@ import ProjectCard from "@components/ProjectCard.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getProjects } from "src/data/projects";
 
+// Static: card images are optimised at build (no Images binding at runtime).
+export const prerender = true;
+
 const projects = await getProjects();
 
 const pageTitle = "Projects";
@@ -18,17 +21,7 @@ const pageTitle = "Projects";
       ) : (
         <ul class="grid gap-4 sm:grid-cols-2 mt-6">
           {projects.map((project) => (
-            <ProjectCard
-              title={project.data.title}
-              description={project.data.description}
-              image={project.data.image}
-              technologies={project.data.technologies}
-              liveUrl={project.data.liveUrl}
-              githubUrl={project.data.githubUrl}
-              id={project.id}
-              status={project.data.status}
-              publishDate={project.data.publishDate}
-            />
+            <ProjectCard project={project} />
           ))}
         </ul>
       )

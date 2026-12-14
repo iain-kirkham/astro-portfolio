@@ -23,16 +23,23 @@ const blog = defineCollection({
 
 const projects = defineCollection({
 	loader: glob({ pattern: "**/[^_]*.mdx", base: "./src/projects" }),
-	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		publishDate: z.date().optional(),
-		image: z.string().optional(),
-		liveUrl: z.url().optional(),
-		githubUrl: z.url().optional(),
-		technologies: z.array(z.string()).optional(),
-		status: z.enum(["Completed", "In Progress", "On Hold"]).optional(),
-	}),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			publishDate: z.date().optional(),
+			/** Card thumbnail; `src` is relative to the project's .mdx file. */
+			image: z
+				.object({
+					src: image(),
+					alt: z.string(),
+				})
+				.optional(),
+			liveUrl: z.url().optional(),
+			githubUrl: z.url().optional(),
+			technologies: z.array(z.string()).optional(),
+			status: z.enum(["Completed", "In Progress", "On Hold"]).optional(),
+		}),
 });
 
 // Export a single `collections` object to register your collection(s)
