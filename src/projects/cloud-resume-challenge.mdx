@@ -1,14 +1,20 @@
 ---
 title: "Cloud Resume Challenge"
-description: "high-performance cloud resume built with Rust and Astro, achieving 97.8% faster cold starts and 84.2% memory reduction compared to traditional Java implementations. Features automated CI/CD, Infrastructure as Code with Terraform, and comprehensive security practices including OIDC authentication and CloudFront OAC."
+description: "High-performance cloud resume built with Rust and Astro, achieving 97.8% faster cold starts and 84.2% memory reduction compared to traditional Java implementations. Features automated CI/CD, Infrastructure as Code with Terraform, and comprehensive security practices including OIDC authentication and CloudFront OAC."
 publishDate: 2025-04-20
 githubUrl: "https://github.com/iain-kirkham/cloud-resume-challenge-rust"
 liveUrl: "https://iainkirkham.dev/"
 technologies: ["Rust", "AWS", "TypeScript", "React", "Astro"]
 status: "Completed"
+image:
+  src: "./cloud-resume-architecture.svg"
+  alt: "Architecture diagram: browser to a Cloudflare-hosted Astro site, then API Gateway, a Rust Lambda and DynamoDB"
 ---
 
 ## Overview
+
+> **Update:** I've since moved the frontend from S3 and CloudFront to Cloudflare, after an AWS billing scare taught me not to keep everything with one provider. The Rust Lambda and DynamoDB backend are still on AWS.
+
 My attempt at the Cloud Resume Challenge, built with performance and sustainability in mind. This project demonstrates full-stack cloud development using cutting-edge technologies and best practices for infrastructure, security, and automation.
 
 ## Key Achievements
@@ -25,7 +31,7 @@ My attempt at the Cloud Resume Challenge, built with performance and sustainabil
 - Backend: Rust-powered AWS Lambda functions with DynamoDB storage.
 - Infrastructure: Terraform for Infrastructure as Code (IaC).
 - Deployment: Automated CI/CD with GitHub Actions and OIDC authentication.
-- Hosting: AWS S3 + CloudFront CDN with custom domain and SSL.
+- Hosting: originally AWS S3 + CloudFront CDN with a custom domain and SSL. The frontend now runs on Cloudflare.
 
 ## Technical Highlights
 
@@ -84,7 +90,7 @@ Resolved Playwright test flakiness by implementing sequential test execution to 
 
 - **Languages:** Rust, TypeScript, JavaScript
 - **Frameworks:** Astro, React
-- **Cloud Services:** AWS Lambda, DynamoDB, S3, CloudFront, Route53, API Gateway, Certificate Manager
+- **Cloud Services:** AWS Lambda, DynamoDB, API Gateway, Cloudflare (originally S3, CloudFront, Route53 and Certificate Manager)
 - **Infrastructure:** Terraform
 - **CI/CD:** GitHub Actions with OIDC
 - **Testing:** Playwright, Cargo test framework

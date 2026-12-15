@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1e2e"/>
+      <stop offset="1" stop-color="#181825"/>
+    </linearGradient>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#a6adc8"/>
+    </marker>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#313244" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="60" y="88" fill="#cdd6f4" font-size="40" font-weight="700">Cloud Resume Challenge</text>
+  <text x="60" y="128" fill="#a6adc8" font-size="22">Static Astro frontend &#183; serverless Rust API &#183; infrastructure as code</text>
+
+  <!-- Group: AWS -->
+  <rect x="600" y="196" width="624" height="260" rx="14" fill="#181825" stroke="#45475a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="628" y="232" fill="#a6adc8" font-size="18" font-weight="600" letter-spacing="2">AWS &#183; EU-WEST-2</text>
+
+  <!-- Group: Cloudflare -->
+  <rect x="290" y="196" width="270" height="260" rx="14" fill="#181825" stroke="#45475a" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="318" y="232" fill="#a6adc8" font-size="18" font-weight="600" letter-spacing="2">CLOUDFLARE</text>
+
+  <!-- Nodes -->
+  <g>
+    <rect x="60" y="260" width="170" height="130" rx="12" fill="#313244" stroke="#89b4fa" stroke-width="2.5"/>
+    <rect x="60" y="260" width="170" height="8" rx="4" fill="#89b4fa"/>
+    <text x="145" y="332" fill="#cdd6f4" font-size="28" font-weight="700" text-anchor="middle">Browser</text>
+
+    <rect x="315" y="260" width="220" height="130" rx="12" fill="#313244" stroke="#fab387" stroke-width="2.5"/>
+    <rect x="315" y="260" width="220" height="8" rx="4" fill="#fab387"/>
+    <text x="425" y="320" fill="#cdd6f4" font-size="28" font-weight="700" text-anchor="middle">Astro site</text>
+    <text x="425" y="354" fill="#a6adc8" font-size="20" text-anchor="middle">React island</text>
+
+    <rect x="628" y="260" width="160" height="130" rx="12" fill="#313244" stroke="#f9e2af" stroke-width="2.5"/>
+    <rect x="628" y="260" width="160" height="8" rx="4" fill="#f9e2af"/>
+    <text x="708" y="320" fill="#cdd6f4" font-size="26" font-weight="700" text-anchor="middle">API</text>
+    <text x="708" y="352" fill="#cdd6f4" font-size="26" font-weight="700" text-anchor="middle">Gateway</text>
+
+    <rect x="834" y="260" width="160" height="130" rx="12" fill="#313244" stroke="#f38ba8" stroke-width="2.5"/>
+    <rect x="834" y="260" width="160" height="8" rx="4" fill="#f38ba8"/>
+    <text x="914" y="320" fill="#cdd6f4" font-size="26" font-weight="700" text-anchor="middle">Lambda</text>
+    <text x="914" y="352" fill="#a6adc8" font-size="20" text-anchor="middle">Rust &#183; ARM64</text>
+
+    <rect x="1040" y="260" width="160" height="130" rx="12" fill="#313244" stroke="#a6e3a1" stroke-width="2.5"/>
+    <rect x="1040" y="260" width="160" height="8" rx="4" fill="#a6e3a1"/>
+    <text x="1120" y="320" fill="#cdd6f4" font-size="26" font-weight="700" text-anchor="middle">DynamoDB</text>
+    <text x="1120" y="352" fill="#a6adc8" font-size="20" text-anchor="middle">visitor count</text>
+  </g>
+
+  <!-- Connectors -->
+  <g stroke="#a6adc8" stroke-width="2.5" fill="none" marker-end="url(#ah)">
+    <line x1="232" y1="325" x2="312" y2="325"/>
+    <line x1="537" y1="325" x2="625" y2="325"/>
+    <line x1="790" y1="325" x2="831" y2="325"/>
+    <line x1="996" y1="325" x2="1037" y2="325"/>
+  </g>
+
+  <!-- Metrics -->
+  <g>
+    <rect x="60" y="500" width="360" height="120" rx="12" fill="#313244"/>
+    <text x="90" y="560" fill="#a6e3a1" font-size="46" font-weight="700">&#8722;97.8%</text>
+    <text x="90" y="596" fill="#a6adc8" font-size="20">cold start, 5,596 ms to 125 ms</text>
+
+    <rect x="460" y="500" width="360" height="120" rx="12" fill="#313244"/>
+    <text x="490" y="560" fill="#a6e3a1" font-size="46" font-weight="700">&#8722;84.2%</text>
+    <text x="490" y="596" fill="#a6adc8" font-size="20">average memory, 152 MB to 24 MB</text>
+
+    <rect x="860" y="500" width="364" height="120" rx="12" fill="#313244"/>
+    <text x="890" y="548" fill="#cdd6f4" font-size="22" font-weight="700">CI/CD</text>
+    <text x="890" y="582" fill="#a6adc8" font-size="20">GitHub Actions &#183; Terraform</text>
+    <text x="890" y="608" fill="#a6adc8" font-size="20">OIDC to AWS</text>
+  </g>
+</svg>

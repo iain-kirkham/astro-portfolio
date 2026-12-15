@@ -1,111 +1,61 @@
 ---
 title: "Rusty Game Boy Emulator"
-description: "A work-in-progress Nintendo Game Boy (DMG-01) emulator written in Rust with CPU, memory bus, timer, and interrupt support."
+description: "A Nintendo Game Boy (DMG-01) emulator written from scratch in Rust. The CPU passes all of Blargg's cpu_instrs test ROMs under CI, and the PPU is in progress."
 publishDate: 2026-03-16
 githubUrl: "https://github.com/iain-kirkham/rusty_gameboy_emulator"
 technologies: ["Rust", "Assembly", "Systems Programming", "Emulation"]
 status: "In Progress"
+image:
+  src: "./rusty-gameboy-blargg-passed.png"
+  alt: "Terminal output from the emulator running Blargg's 11-op a,(hl) CPU test ROM, ending in Passed"
 ---
+
+import blarggRun from "./rusty-gameboy-blargg-run.gif";
 
 ## Overview
 
-A work-in-progress Nintendo **Game Boy (DMG-01)** emulator written in Rust. This project currently has basic **CPU + memory bus + timer + interrupts** functionality and is now focused on developing the PPU and cartridge support.
+A Nintendo **Game Boy (DMG-01)** emulator written from scratch in Rust. It ties together the low-level work I enjoyed
+most at university: registers, memory-mapped I/O, interrupts and cycle-level timing.
 
-## Current Status
+The CPU core is complete and **passes all 11 of Blargg's `cpu_instrs` test ROMs**. GitHub Actions runs those tests on
+every push. I'm now working on the PPU (the Game Boy's graphics chip) so the emulator can draw real frames.
 
-### Implemented / Working
+## What works
 
-- **CPU core**
-  - 8-bit registers, `PC`, `SP`, flags, stack operations
-  - The base instruction set has been implemented
-  - **CB-prefixed instruction set** implemented (rotates/shifts/bit ops/`SWAP`, including `(HL)` variants)
-  - Control flow: `JP`, `JR`, `CALL`, `RET`, `RETI`, `RST`, `HALT`, `DI`/`EI` (with EI-delay handling)
-- **Memory bus**
-  - Address-decoding scaffolding and basic read/write
-  - Internal RAM handling
-  - VRAM access support at the bus level (not fully implemented PPU yet)
-- **Timer**
-  - Timer ticking integrated into the main execution loop (ticks per T-cycle)
-  - Timer interrupt request on overflow
-- **Interrupt system**
-  - Interrupt enable/flag management and interrupt handling in the CPU step
+- **CPU:** the full base and CB-prefixed instruction sets, including control flow, `HALT` and the one-instruction delay after `EI`.
+- **Timer:** DIV/TIMA/TMA/TAC ticking per T-cycle, including the TIMA reload-write and DIV/TAC multiplexer edge cases checked by Mooneye's timer tests.
+- **Interrupts:** interrupt enable/flag handling inside the CPU step.
+- **Memory bus:** address decoding, internal RAM, VRAM access and OAM DMA.
+- **PPU (partial):** tile decoding, LCD registers, `LY` scanline counting and the `LY == LYC` STAT flag.
 
-### Partially Implemented
+## Testing and tooling
 
-- **PPU/GPU module exists** (VRAM + tile decoding + LCD register storage), but:
-  - No scanline timing/state machine yet
-  - No framebuffer composition
-  - No window/background/sprite rendering pipeline
-  - Not currently wired into a real-time renderer loop
+- **Test ROMs:** the headless runner reads each ROM's pass/fail result from the emulated serial port and exits as soon as it appears.
+- **CI:** GitHub Actions runs the test suite on every push.
+- **Trace logs:** each run writes a log in [Game Boy Doctor](https://github.com/robert/gameboy-doctor) format, so I can compare the CPU's state line by line against a known-good emulator to find the first instruction that goes wrong.
 
-### Not Implemented Yet
+<figure>
+  <img
+    src={blarggRun.src}
+    width={blarggRun.width}
+    height={blarggRun.height}
+    alt="Animated recording of the emulator running Blargg's 11-op a,(hl) test ROM in a terminal and printing Passed"
+    loading="lazy"
+  />
+  <figcaption>The emulator running one of Blargg's CPU test ROMs, recorded with VHS.</figcaption>
+</figure>
 
-- **Cartridge / MBC**
-  - ROM loading exists for local test ROM execution, but full MBC support is not complete
-- **Real-time rendering loop**
-  - `winit` + `pixels` are added as dependencies, but rendering is not hooked up
-- **Joypad input**
-- **Save states**
-- **APU/audio** (Low Priority)
-- **Boot ROM behaviour / full hardware accuracy**
+## In progress
 
-## Running
-
-### Prerequisites
-
-- Rust toolchain (stable) installed via `rustup`
-
-### Run the current tests (Blargg CPU instruction tests)
-
-The current `main` is set up to run a Blargg CPU test ROM and print serial output emitted by the ROM.
-
-1. Ensure test ROMs exist at the expected path:
-   - `blargg/cpu_instrs/individual/01-special.gb`
-
-2. Run:
-   - `cargo run`
-
-The emulator loop:
-- steps the CPU,
-- ticks the timer **per T-cycle**, and
-- prints **serial output** as soon as it appears (used by test ROMs to report PASS/FAIL).
-
-> If you want to run a different ROM, edit the `test_roms` list in `src/main.rs`.
-
-## Project Layout (high level)
-
-- `src/main.rs` - current entry point / test runner loop (CPU stepping + timer ticking + serial output)
-- `src/cpu.rs` - CPU implementation and instruction execution
-- `src/instructions` - instruction model defines the decoded instructions
-- `src/instructions/decode` - decoding all instructions for the CPU to execute
-- `src/memory_bus.rs` - bus and address mapping
-- `src/timer.rs` - DIV/TIMA/TMA/TAC timer logic
-- `src/interrupts.rs` - interrupt controller
-- `src/ppu.rs` - early GPU/PPU scaffolding (VRAM + tile decoding + LCD registers)
-- `src/instructions/` - instruction decoding/implementation details
+- **PPU state machine:** OAM search, pixel transfer, HBlank and VBlank, plus the STAT/LYC interrupts.
+- **Framebuffer:** composing frames and connecting them to the `minifb` display window, which currently shows a test pattern.
 
 ## Roadmap
 
-### Graphics (PPU)
-
-- Implement PPU timing/state machine (OAM Search / Pixel Transfer / HBlank / VBlank)
-- Correct LY/STAT behaviour and LCD interrupts
-- Produce a framebuffer and connect it to `pixels` + `winit`
-
-### Longer-term
-
-- Implement proper **MBC and cartridge support** (MBC3 is the priority)
-- DMA behavior and timing
-- Joypad input mapping
-- Audio (APU)
-- Save states
-- Game Boy Color (CGB) support (after DMG baseline is solid)
-
-## Notes
-
-- This is not yet a playable emulator. It's currently a CPU-focused core with a test ROM runner.
-- The CPU timing is not currently real-world and will run at unlimited speed.
-- Expect behavior differences vs hardware in unimplemented areas (PPU/APU/MBC/DMA).
+- **First game:** once the PPU draws frames and joypad input works, get Tetris (a plain 32 KB ROM with no bank switching) running.
+- **Cartridges:** memory bank controller (MBC) support for larger games, with MBC3 first.
+- **Timing:** real-time pacing to the Game Boy's clock speed. It currently runs unthrottled.
+- **Later:** audio (APU), save states and Game Boy Color support.
 
 ## References
 
