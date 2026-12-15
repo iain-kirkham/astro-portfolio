@@ -106,7 +106,6 @@ const TAG_SWATCHES: Record<string, Swatch> = {
 	improvement: "lavender",
 	deployment: "mauve",
 	devops: "mauve",
-	"learning in public": "mauve",
 	"systems programming": "maroon",
 	// Game Boy Color purple.
 	emulation: "lavender",
