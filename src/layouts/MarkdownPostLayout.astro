@@ -19,7 +19,12 @@ interface Props {
 const { frontmatter, minutesRead, headings } = Astro.props;
 ---
 
-<BaseLayout pageTitle={frontmatter.title} width="wide">
+<BaseLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+  ogType="article"
+  width="wide"
+>
   <article class="py-8">
     <header class="mb-10">
       <h1 class="text-4xl font-extrabold tracking-tight text-balance">

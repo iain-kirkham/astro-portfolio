@@ -11,7 +11,10 @@ const projects = await getProjects();
 const pageTitle = "Projects";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout
+  pageTitle={pageTitle}
+  description="Projects by Iain Kirkham: a Rust Game Boy emulator, an ADHD-friendly focus app, and a Rust and AWS cloud resume."
+>
   <section class="py-12">
     <h1>My Projects</h1>
 

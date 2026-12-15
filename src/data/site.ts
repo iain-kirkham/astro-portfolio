@@ -9,7 +9,7 @@ export const socials = {
 export const SITE = {
 	title: " | iainkirkham.dev",
 	description:
-		"Software engineer writing about AWS, Spring Boot, Rust, and cloud adventures.",
+		"Junior software engineer in Bristol building embedded and cloud/backend projects in Rust, Java and AWS, and writing about what I learn.",
 };
 
 /** Primary navigation, in display order. */
