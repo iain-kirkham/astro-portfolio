@@ -11,7 +11,7 @@ const { post } = Astro.props;
 const { title, description, pubDate: date } = post.data;
 ---
 
-<Card href={post.url}>
+<Card href={post.url} label={title}>
   <p class="meta text-muted">
     <FormattedDate date={date} />
   </p>

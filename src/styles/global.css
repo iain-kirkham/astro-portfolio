@@ -42,10 +42,26 @@
 	--c-accent: #1e66f5;
 	--c-accent-fg: #eff1f5;
 
-	--c-peach: #fe640b;
-	--c-sapphire: #209fb5;
+	/* Full Latte accent set, for tag chips. */
+	--c-rosewater: #dc8a78;
+	--c-flamingo: #dd7878;
+	--c-pink: #ea76cb;
 	--c-mauve: #8839ef;
+	--c-red: #d20f39;
+	--c-maroon: #e64553;
+	--c-peach: #fe640b;
+	--c-yellow: #df8e1d;
 	--c-green: #40a02b;
+	--c-teal: #179299;
+	--c-sky: #04a5e5;
+	--c-sapphire: #209fb5;
+	--c-blue: #1e66f5;
+	--c-lavender: #7287fd;
+
+	/* Chip label = hue darkened toward Crust. Latte hues alone are too light
+	   for text-xs on a tinted fill; 55% keeps every hue >= 4.5:1. */
+	--chip-ink: #11111b;
+	--chip-ink-mix: 55%;
 }
 
 .dark {
@@ -58,10 +74,25 @@
 	--c-accent: #89b4fa;
 	--c-accent-fg: #12151e;
 
-	--c-peach: #fab387;
-	--c-sapphire: #74c7ec;
+	/* Full Mocha accent set, for tag chips. */
+	--c-rosewater: #f5e0dc;
+	--c-flamingo: #f2cdcd;
+	--c-pink: #f5c2e7;
 	--c-mauve: #cba6f7;
+	--c-red: #f38ba8;
+	--c-maroon: #eba0ac;
+	--c-peach: #fab387;
+	--c-yellow: #f9e2af;
 	--c-green: #a6e3a1;
+	--c-teal: #94e2d5;
+	--c-sky: #89dceb;
+	--c-sapphire: #74c7ec;
+	--c-blue: #89b4fa;
+	--c-lavender: #b4befe;
+
+	/* Mocha hues are already light; a little fg keeps them from glowing. */
+	--chip-ink: var(--c-fg);
+	--chip-ink-mix: 85%;
 }
 
 @font-face {
@@ -240,4 +271,21 @@
 
 .prose *:hover > .anchor {
 	@apply visible no-underline;
+}
+
+/* Tag / status chip. A chip sets --chip (and optionally --chip-2 for a
+   two-tone fill); the tint, border and label are all derived from it so
+   every hue gets the same treatment. See src/data/chips.ts. */
+@layer components {
+	.chip {
+		--chip-from: color-mix(in srgb, var(--chip) 14%, transparent);
+		--chip-to: color-mix(in srgb, var(--chip-2, var(--chip)) 14%, transparent);
+		background-image: linear-gradient(
+			to right,
+			var(--chip-from),
+			var(--chip-to)
+		);
+		border-color: color-mix(in srgb, var(--chip) 35%, transparent);
+		color: color-mix(in srgb, var(--chip) var(--chip-ink-mix), var(--chip-ink));
+	}
 }

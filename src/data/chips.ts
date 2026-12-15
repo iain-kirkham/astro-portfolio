@@ -1,93 +1,136 @@
 /* ------------------------------------------------------------------
    Chips
 
-   One base style, a handful of hue variants. Tags are grouped by what
-   they are (language / framework / topic) rather than each getting a
-   bespoke colour, which is what let the old palette drift.
+   Each tag gets a hue that evokes it (Rust's orange, Java's red,
+   TypeScript's blue, Astro's sunset), drawn from Catppuccin's accent
+   set so the whole row still reads as one palette. The tint, border and
+   label are derived from the hue by `.chip` in global.css; this module
+   only decides which hue.
    ------------------------------------------------------------------ */
 
-/* Background and border stay neutral for every variant — only the label
-   colour carries the hue — so a row of tags reads as quiet metadata, not a
-   strip of coloured pills. */
 const CHIP_BASE =
-	"inline-block font-mono text-xs px-2 py-0.5 rounded-sm border border-border bg-surface-2 transition-colors";
+	"chip inline-block font-mono text-xs px-2 py-0.5 rounded-sm border transition-colors";
 
-/* Hues are Catppuccin's own (Latte/Mocha), sourced from the --c-* vars in
-   global.css, so a chip is always drawn from the same palette as the rest
-   of the theme rather than a separate Tailwind color scale. */
-const CHIP_VARIANTS = {
-	sapphire: "text-[var(--c-sapphire)]",
-	mauve: "text-[var(--c-mauve)]",
-	green: "text-[var(--c-green)]",
-	peach: "text-[var(--c-peach)]",
-	neutral: "text-muted",
-} as const;
+type Hue =
+	| "rosewater"
+	| "flamingo"
+	| "pink"
+	| "mauve"
+	| "red"
+	| "maroon"
+	| "peach"
+	| "yellow"
+	| "green"
+	| "teal"
+	| "sky"
+	| "sapphire"
+	| "blue"
+	| "lavender"
+	| "neutral";
 
-type ChipVariant = keyof typeof CHIP_VARIANTS;
-
-/** Languages and runtimes. */
-const LANGUAGE_TAGS = new Set([
-	"rust",
-	"java",
-	"javascript",
-	"typescript",
-	"python",
-	"go",
-	"c",
-	"c++",
-]);
-
-/** Frameworks, libraries and platforms. */
-const FRAMEWORK_TAGS = new Set([
-	"react",
-	"astro",
-	"nextjs",
-	"next.js",
-	"spring",
-	"spring boot",
-	"tailwind",
-	"docker",
-	"aws",
-	"cloud",
-	"terraform",
-	"postgresql",
-]);
-
-/** Process and practice. */
-const TOPIC_TAGS = new Set([
-	"tutorial",
-	"guide",
-	"testing",
-	"security",
-	"performance",
-	"optimization",
-	"improvement",
-	"deployment",
-	"devops",
-	"learning in public",
-]);
-
-const chip = (variant: ChipVariant): string =>
-	`${CHIP_BASE} ${CHIP_VARIANTS[variant]}`;
-
-export const getTagStyles = (tag: string): string => {
-	const normalized = tag.toLowerCase().trim();
-
-	if (LANGUAGE_TAGS.has(normalized)) return chip("peach");
-	if (FRAMEWORK_TAGS.has(normalized)) return chip("sapphire");
-	if (TOPIC_TAGS.has(normalized)) return chip("mauve");
-
-	return chip("neutral");
+/* Spelled out in full so Tailwind's scanner sees each arbitrary property. */
+const HUE_CLASS: Record<Hue, string> = {
+	rosewater: "[--chip:var(--c-rosewater)]",
+	flamingo: "[--chip:var(--c-flamingo)]",
+	pink: "[--chip:var(--c-pink)]",
+	mauve: "[--chip:var(--c-mauve)]",
+	red: "[--chip:var(--c-red)]",
+	maroon: "[--chip:var(--c-maroon)]",
+	peach: "[--chip:var(--c-peach)]",
+	yellow: "[--chip:var(--c-yellow)]",
+	green: "[--chip:var(--c-green)]",
+	teal: "[--chip:var(--c-teal)]",
+	sky: "[--chip:var(--c-sky)]",
+	sapphire: "[--chip:var(--c-sapphire)]",
+	blue: "[--chip:var(--c-blue)]",
+	lavender: "[--chip:var(--c-lavender)]",
+	neutral: "[--chip:var(--c-muted)]",
 };
+
+/* Second stop for two-tone chips, fading left to right. */
+const SECOND_HUE_CLASS: Record<Hue, string> = {
+	rosewater: "[--chip-2:var(--c-rosewater)]",
+	flamingo: "[--chip-2:var(--c-flamingo)]",
+	pink: "[--chip-2:var(--c-pink)]",
+	mauve: "[--chip-2:var(--c-mauve)]",
+	red: "[--chip-2:var(--c-red)]",
+	maroon: "[--chip-2:var(--c-maroon)]",
+	peach: "[--chip-2:var(--c-peach)]",
+	yellow: "[--chip-2:var(--c-yellow)]",
+	green: "[--chip-2:var(--c-green)]",
+	teal: "[--chip-2:var(--c-teal)]",
+	sky: "[--chip-2:var(--c-sky)]",
+	sapphire: "[--chip-2:var(--c-sapphire)]",
+	blue: "[--chip-2:var(--c-blue)]",
+	lavender: "[--chip-2:var(--c-lavender)]",
+	neutral: "[--chip-2:var(--c-muted)]",
+};
+
+/** A hue, or a [from, to] pair for a two-tone chip. */
+type Swatch = Hue | readonly [Hue, Hue];
+
+const TAG_SWATCHES: Record<string, Swatch> = {
+	// Languages: the colour people already associate with them.
+	rust: "peach",
+	java: "red",
+	javascript: "yellow",
+	typescript: "blue",
+	python: ["blue", "yellow"],
+	go: "sky",
+	c: "lavender",
+	"c++": "sapphire",
+	assembly: "rosewater",
+
+	// Frameworks, libraries and platforms.
+	// Pink-led so it never reads as Rust; fades into Astro's orange.
+	astro: ["pink", "peach"],
+	react: "sky",
+	nextjs: "neutral",
+	"next.js": "neutral",
+	spring: "green",
+	"spring boot": "green",
+	tailwind: "teal",
+	docker: "blue",
+	aws: "yellow",
+	cloud: "sky",
+	terraform: "mauve",
+	postgresql: "sapphire",
+
+	// Process and practice.
+	tutorial: "green",
+	guide: "green",
+	testing: "teal",
+	security: "yellow",
+	performance: "maroon",
+	optimization: "maroon",
+	improvement: "lavender",
+	deployment: "mauve",
+	devops: "mauve",
+	"systems programming": "maroon",
+	// Game Boy Color purple.
+	emulation: "lavender",
+};
+
+/** Tags without an entry above. */
+const DEFAULT_SWATCH: Swatch = "sapphire";
+
+const chip = (swatch: Swatch): string => {
+	if (typeof swatch === "string") return `${CHIP_BASE} ${HUE_CLASS[swatch]}`;
+	const [from, to] = swatch;
+	return `${CHIP_BASE} ${HUE_CLASS[from]} ${SECOND_HUE_CLASS[to]}`;
+};
+
+export const getTagStyles = (tag: string): string =>
+	chip(TAG_SWATCHES[tag.toLowerCase().trim()] ?? DEFAULT_SWATCH);
 
 export const getStatusStyles = (status: string): string => {
 	switch (status?.toLowerCase()) {
 		case "completed":
 			return chip("green");
 		case "in progress":
-			return chip("sapphire");
+			return chip("blue");
 		case "on hold":
-			return chip("peach");
+			return chip("yellow");
 		default:
 			return chip("neutral");
 	}

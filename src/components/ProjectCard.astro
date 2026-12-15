@@ -1,33 +1,42 @@
 ---
+import { Image } from "astro:assets";
 import Card from "@components/Card.astro";
+import ExternalLinkIcon from "@components/ExternalLinkIcon.astro";
 import FormattedDate from "@components/FormattedDate.astro";
+import GitHubIcon from "@components/GitHubIcon.astro";
+import Status from "@components/Status.astro";
 import Tag from "@components/Tag.astro";
-import { getStatusStyles } from "src/data/chips";
+import type { Project } from "src/data/projects";
 
 interface Props {
-	title: string;
-	description: string;
-	image?: string;
-	technologies?: string[];
-	liveUrl?: string;
-	githubUrl?: string;
-	id: string;
-	status?: string;
-	publishDate?: Date;
+	project: Project;
 }
 
+const { project } = Astro.props;
 const {
 	title,
 	description,
 	technologies = [],
 	liveUrl,
-	id,
+	githubUrl,
+	image,
 	status,
 	publishDate,
-} = Astro.props;
+} = project.data;
 ---
 
-<Card href={`/projects/${id}`}>
+<Card href={project.url} label={title}>
+  {
+    image && (
+      <Image
+        src={image.src}
+        alt={image.alt}
+        widths={[400, 800]}
+        sizes="(min-width: 640px) 400px, 100vw"
+        class="-mx-5 -mt-5 mb-5 aspect-video w-[calc(100%+2.5rem)] max-w-none object-cover border-b border-border"
+      />
+    )
+  }
   <div class="flex justify-between items-start gap-3">
     {
       publishDate && (
@@ -36,13 +45,7 @@ const {
         </p>
       )
     }
-    {
-      status && (
-        <span class={getStatusStyles(status)}>
-          {status}
-        </span>
-      )
-    }
+    {status && <Status status={status} />}
   </div>
 
   <h3 class="font-sans text-lg font-bold mt-2 text-heading group-hover:text-accent transition-colors">
@@ -53,33 +56,36 @@ const {
   {
     technologies.length > 0 && (
       <div class="flex flex-wrap gap-2 mb-4">
-        {technologies.map((tech) => (
-          <Tag name={tech} />
-        ))}
+        {technologies.map((tech) => <Tag name={tech} />)}
       </div>
     )
   }
 
   {
-    liveUrl && (
-      <p class="meta flex items-center gap-1.5 text-muted">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-          <polyline points="15,3 21,3 21,9" />
-          <line x1="10" y1="14" x2="21" y2="3" />
-        </svg>
-        Live demo
+    (liveUrl || githubUrl) && (
+      <p class="meta flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
+        {liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 flex items-center gap-1.5 hover:text-accent"
+          >
+            <ExternalLinkIcon size={12} />
+            Live demo
+          </a>
+        )}
+        {githubUrl && (
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="relative z-10 flex items-center gap-1.5 hover:text-accent"
+          >
+            <GitHubIcon size={12} />
+            Source on GitHub
+          </a>
+        )}
       </p>
     )
   }

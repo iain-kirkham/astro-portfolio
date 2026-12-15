@@ -1,29 +1,59 @@
 ---
 import BlogPost from "@components/BlogPost.astro";
+import ProjectCard from "@components/ProjectCard.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { getPosts } from "src/data/posts";
+import { getProjects } from "src/data/projects";
+import { socials } from "src/data/site";
 
 const pageTitle = "Home";
 const posts = await getPosts();
+const featuredProjects = (await getProjects()).slice(0, 3);
 ---
 
 <BaseLayout pageTitle={pageTitle}>
   <section class="py-16 border-b border-border">
-    <p class="meta mb-4 text-muted">Software engineer</p>
+    <p class="meta mb-4 text-muted">Junior software engineer &middot; Bristol</p>
     <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight text-balance">
       Hi, I&rsquo;m Iain Kirkham
     </h1>
     <p class="text-lg text-muted mt-6 max-w-2xl">
-      I build things with AWS, Spring Boot, and (lately) Rust, and write
-      about what I learn along the way &mdash; from cloud projects to
-      testing practices and the odd conference talk.
+      I build low-level and cloud software in Rust, Java and C, from a Game
+      Boy emulator to a serverless AWS backend, and write about what I learn
+      along the way.
     </p>
-    <a
-      href="/about"
-      class="meta inline-block mt-8 text-muted transition-colors hover:text-accent hover:underline"
-    >
-      Read more about me <span class="text-accent">&rarr;</span>
-    </a>
+    <p class="text-lg text-muted mt-4 max-w-2xl">
+      I&rsquo;m open to junior embedded and cloud/backend roles.
+    </p>
+    <div class="meta mt-8 flex flex-wrap gap-x-6 gap-y-2">
+      <a
+        href={socials.Email}
+        class="text-fg transition-colors hover:text-accent hover:underline"
+      >
+        Get in touch <span class="text-accent">&rarr;</span>
+      </a>
+      <a
+        href="/about"
+        class="text-muted transition-colors hover:text-accent hover:underline"
+      >
+        Read more about me <span class="text-accent">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="py-12 border-b border-border">
+    <div class="mb-6 flex items-baseline justify-between">
+      <h2 class="meta text-muted">Featured projects</h2>
+      <a
+        href="/projects/"
+        class="meta text-muted transition-colors hover:text-accent hover:underline"
+      >
+        All projects <span class="text-accent">&rarr;</span>
+      </a>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {featuredProjects.map((project) => <ProjectCard project={project} />)}
+    </ul>
   </section>
 
   <section class="py-12">

@@ -3,11 +3,13 @@ title: "Cloud Resume Challenge"
 pubDate: 2025-04-20
 description: "Built with Astro, powered by Rust, and deployed with Terraform. Automated and tested with GitHub Actions, with plenty of real-world issues (and fixes) along the way."
 author: "Iain Kirkham"
-tags: ["astro", "rust", "cloud", "learning in public"]
+tags: ["astro", "rust", "cloud"]
 ---
 
 import contentLayerArchitecture from './content-layer-architecture.webp';
 import { Image } from 'astro:assets';
+
+> **Update:** I've since moved the frontend from S3 and CloudFront to Cloudflare, after an AWS billing scare taught me not to keep everything with one provider. The Rust Lambda and DynamoDB backend are still on AWS.
 
 ## Introducing the Cloud Resume Challenge
 
@@ -15,8 +17,8 @@ import { Image } from 'astro:assets';
 This challenge comes in three flavours: AWS, Azure, and GCP. For my project, I have decided to tackle the AWS version.
 
 I've attempted this challenge before using Next.js and Java, but this time, I wanted to take a different approach. After attending a talk about Cloud sustainability,
-I was inspired by discussions on serverless environments such as AWS lambda. They emphasised how the overhead of the JVM and slow cold starts can make compiled languages,
-like [Rust](https://www.rust-lang.org/) a greener and more efficient choice for cloud computing.
+I was inspired by discussions on serverless environments such as AWS lambda. They emphasised how the JVM's overhead and slow cold starts can make natively compiled languages,
+like [Rust](https://www.rust-lang.org/), a greener and more efficient choice for cloud computing.
 
 To make this challenge more exciting, I've decided to make a few modifications instead of using plain HTML and CSS, I chose [Astro](https://astro.build/), a modern framework optimised for fast, content-driven websites.
 Additionally, with the increasing focus on software supply chain security, I have integrated a few security practices into the project.
@@ -47,7 +49,7 @@ In addition, I integrated Biome, a tool for formatting and linting code, to help
 With the website built, the next step was hosting it on AWS. Astro supports static site generation, so I can build my website
 and then upload the contents of the dist/ folder to an S3 bucket.
 
-To improve performance and availability, I set up CloudFront, a [CDN](https://aws.amazon.com/what-is/cdn/) that caches content globally.y. However, the auto-generated CloudFront URL wasn’t ideal. To fix that, I used [Route53](https://aws.amazon.com/route53/). AWS’s DNS service, to point a custom domain to my CloudFront distribution.
+To improve performance and availability, I set up CloudFront, a [CDN](https://aws.amazon.com/what-is/cdn/) that caches content globally. However, the auto-generated CloudFront URL wasn’t ideal. To fix that, I used [Route53](https://aws.amazon.com/route53/), AWS’s DNS service, to point a custom domain to my CloudFront distribution.
 
 I purchased a domain from [PorkBun](https://porkbun.com/) for £10.50 and updated the name servers to point to Route53.
 Then I configured an A record to point to CloudFront and set up HTTPS with AWS Certificate Manager. Finally, I had a fully hosted static site on AWS, complete with a custom domain and SSL.
@@ -66,7 +68,7 @@ I could also build locally on Windows x86 and deploy to ARM64 with a simple flag
 I carefully moved function calls outside the main handler and implemented connection reuse through a shared configuration. These led to some impressive improvements:
 
 - Ensured resources are properly cached between invocations
-- Reduced average response times from **~140 ms** in Java to just **6–8 ms** in Rust
+- Reduced average response times from **~140 ms** in Java to just **6–8 ms** in Rust (this comes from the init changes and the switch to Rust together; I haven't benchmarked them separately)
 - Made the user experience significantly faster
 
 ### Architecture and Resource Optimisation
@@ -77,6 +79,8 @@ The switch to Rust enabled significant infrastructure improvements:
 - Memory allocation: 512MB → 128MB **(75% reduction)**
 - Architecture migration: x86 → ARM64
 - Cost per ms: $0.0000000083 → $0.0000000017 **(79.5% savings)**
+
+The language switch mattered most for memory: a Java function wouldn't run comfortably in 128 MB, but the Rust one does.
 
 While these numbers may seem small, they add up quickly at scale and show a massive gain in efficiency and user experience from using Rust.
 
@@ -129,7 +133,7 @@ To ensure the visitor counter worked correctly, I used Playwright to run end-to-
 
 I integrated the tests into my GitHub Actions pipeline for continuous integration when pushing to the main branch.
 
-While running the playwright test, I ran into issues with Playwright, as tests run in parallel, different browsers were incrementing the counter at the same time, which lead to flaky test results.
+While running the playwright test, I ran into issues with Playwright, as tests run in parallel, different browsers were incrementing the counter at the same time, which led to flaky test results.
 To fix this, I configured the Playwright test runner to use a single worker in my playwright.config.ts:
 
 ```ts title="playwright.config.ts"
@@ -138,7 +142,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   workers: 1,
 });
-````
+```
+
 With this change my tests now run sequentially preventing race conditions and making the tests consistent.
 
 ## Terraforming my challenge
@@ -150,7 +155,7 @@ To help me learn Terraform best practices, I used [Complete Terraform Course - F
 I reused resources from my previous challenge, using terraform import, which brings existing AWS infrastructure under Terraform management. Before importing, I built a Terraform configuration using the [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 and split it into a module for the backend and frontend for better structure.
 
-Then, to import I, identified existing AWS resources and imported them using the terraform import command, for example:
+To import, I identified existing AWS resources and imported them using the terraform import command, for example:
 ```terraform
 terraform import aws_s3_bucket.website bucket-name
 ```
@@ -160,7 +165,7 @@ Brings the S3 bucket under Terraform management. While transitioning to Terrafor
 
 ![AWS workflow](./aws-workflow.webp)
 
-With everything set up, I got to the automation the deployment of my website and Lambda function using GitHub Actions.
+With everything set up, I got to automating the deployment of my website and Lambda function using GitHub Actions.
 It was trickier than expected due to using cargo lambda. After digging into the docs, I ended up installing it via pip inside the CI pipeline.
 
 I also added a job that runs cargo audit to check for security issues and switched to GitHub’s new ARM64 runners for deploying the Lambda. This skips the cross-compilation for x86, which reduces build times.

@@ -6,10 +6,22 @@ import { SITE } from "src/data/site";
 
 interface Props {
 	pageTitle: string;
+	/** Per-page meta description; falls back to the site-wide one. */
+	description?: string;
+	/** Open Graph type: "article" for blog posts. */
+	ogType?: "website" | "article";
 	width?: "narrow" | "wide";
 }
 
-const { pageTitle, width = "narrow" } = Astro.props;
+const {
+	pageTitle,
+	description = SITE.description,
+	ogType = "website",
+	width = "narrow",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = `${pageTitle}${SITE.title}`;
 
 const containerClass = width === "wide" ? "max-w-6xl" : "max-w-4xl";
 ---
@@ -21,8 +33,16 @@ const containerClass = width === "wide" ? "max-w-6xl" : "max-w-4xl";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="title" content={pageTitle} />
-    <meta name="description" content={SITE.description} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="iainkirkham.dev" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
     <link
       rel="preload"
       href="/fonts/NotoSans-Reg.woff2"
@@ -44,7 +64,7 @@ const containerClass = width === "wide" ? "max-w-6xl" : "max-w-4xl";
       type="font/woff2"
       crossorigin
     />
-    <title>{pageTitle}{SITE.title}</title>
+    <title>{fullTitle}</title>
     {/* Runs before first paint so the page never flashes light. */}
     <script is:inline>
       (() => {

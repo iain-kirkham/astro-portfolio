@@ -1,10 +1,12 @@
 ---
-title: "Building my Digital Planner in public: Building a backend in spring (part 1)"
+title: "Building my Digital Planner in public: Building a backend in Spring (part 1)"
 pubDate: 2025-07-13
 description: "In this first backend-focused post, I'll explore my tech stack choices, layered architecture decisions, and modern testing strategies with Docker Testcontainers."
 author: "Iain Kirkham"
-tags: ["learning in public", "java", "testing"]
+tags: ["java", "testing"]
 ---
+
+> **Update:** this project has grown into [Focus Companion](/projects/mental-health-planner/), which is now [live](https://mental-health-app-lac.vercel.app/) with Clerk sign-in, a Spring Boot API on Heroku and a Next.js frontend on Vercel.
 
 Welcome to my second post in the digital planner series! While my first post explored the project's vision and initial planning,
 this post dives deep into the technical implementation of the Spring Boot backend that powers my mental health and productivity app.
@@ -39,7 +41,7 @@ I chose PostgreSQL as my database as I have been interested in exploring it, and
 - **Development Environment**: Uses the official PostgreSQL Docker image via Docker Compose, providing a consistent local development experience.
 I use environment variables in Docker to ensure that database usernames and passwords aren't leaked, along with passing in the secret keys for Clerk authentication.
 
-- **Integration Testing:**, Utilises Testcontainers with a PostgreSQL docker image. This allows me to spin up isolated, ephemeral database instances that more closely replicate the production environment,
+- **Integration Testing:** Utilises Testcontainers with a PostgreSQL docker image. This allows me to spin up isolated, ephemeral database instances that more closely replicate the production environment,
 enabling more reliable and reproducible tests. I’ll explore this setup in more detail in the testing section.
 
 ### Backend Implementation: Layered Architecture
@@ -50,7 +52,7 @@ code clean and maintainable. The main layers I'm using in my application are Ent
 and Controllers.
 
 
-While learning Spring, I read the book [Spring getting started](https://www.manning.com/books/spring-start-here).
+While learning Spring, I read the book [Spring Start Here](https://www.manning.com/books/spring-start-here).
 It gave me a solid foundation in Spring from the core spring context to building and testing applications.
 
 ### Entity Layer: Data Model Representation
@@ -168,6 +170,7 @@ public class MoodEntryController {
         MoodEntryResponseDTO responseDTO = moodEntryService.createMoodEntry(creationDTO);
         return new ResponseEntity<>(responseDTO, HttpStatus.CREATED);
     }
+}
 ```
 
 **Annotation Breakdown:**
@@ -199,12 +202,6 @@ public class MoodEntryService {
 
     public MoodEntryService(MoodEntryRepository moodEntryRepository) {
         this.moodEntryRepository = moodEntryRepository;
-    }
-
-    public MoodEntryResponseDTO createMoodEntry(MoodEntryCreationDTO creationDTO) {
-        MoodEntry moodEntryToSave = toEntity(creationDTO);
-        MoodEntry savedMoodEntry = moodEntryRepository.save(moodEntryToSave);
-        return toDto(savedMoodEntry);
     }
 
     // Mapping methods convert between DTOs and entities
@@ -299,7 +296,7 @@ public class TestcontainersConfiguration {
     @Bean
     @ServiceConnection
     PostgreSQLContainer<?> postgresContainer() {
-        return new PostgreSQLContainer<>(DockerImageName.parse("postgres:latest"));
+        return new PostgreSQLContainer<>(DockerImageName.parse("postgres:18.1-alpine"));
     }
 }
 ```

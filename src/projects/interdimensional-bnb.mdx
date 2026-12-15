@@ -1,0 +1,66 @@
+---
+title: "Interdimensional B&B"
+description: "A Django booking platform for travellers across the multiverse. Rooms carry JSON 'reality rules' such as gravity and time dilation, which adjust the length of a booked stay."
+publishDate: 2026-03-02
+githubUrl: "https://github.com/iain-kirkham/interdimensional-bnb"
+liveUrl: "https://interdimensional-bnb-243551ecd9c7.herokuapp.com/"
+technologies: ["Python", "Django", "PostgreSQL", "Bootstrap", "Docker", "AWS S3"]
+status: "Completed"
+---
+
+## Overview
+
+Interdimensional B&B is a tongue-in-cheek booking site where the rooms exist in different dimensions. Travellers browse
+rooms, check the physics of each one, and book a stay. Hosts manage their listings, and admins can flag unsafe
+dimensions.
+
+It was a team project. Three of us built it, with me doing most of the code (about 62 of the repository's commits, with
+roughly 20 pull requests merged). It's deployed on Heroku, with room images stored on AWS S3.
+
+## The idea: reality rules
+
+Each room has a `reality_rules` JSON field that describes how that dimension behaves:
+
+- **Time:** a dilation factor, an offset in hours, and optional minimum and maximum nights.
+- **Physics:** gravity and free-text notes, shown on the room page.
+- **Warnings:** a list of messages shown when you confirm a booking.
+
+The JSON is a team convention and not a strict schema, so every lookup uses safe defaults and a partial or malformed
+document can't break a page.
+
+## Features
+
+- **Browse and filter listings:** rooms show thumbnails and key details. They can be filtered by gravity, a range of time dilation, and dimension code. Non-numeric filter values are ignored instead of raising an error.
+- **Room detail:** images, description, price, reality rules and physics.
+- **Time-dilated bookings:** a traveller picks a check-in date and a number of nights. The stay is stored with `adjusted_nights` (nights multiplied by the dilation factor) and `adjusted_checkout` (the check-in date plus the adjusted nights plus the offset hours).
+- **Night-range validation:** the booking form reads the room's minimum and maximum nights and shows a clear error, such as "Minimum stay in this dimension is 3 nights".
+- **Booking confirmation:** shows the adjusted checkout and any warnings from the room's rules.
+- **Accounts:** sign-up and login with django-allauth. Booking needs an account, and a profile page lists your own bookings.
+- **Hosts and admins:** rooms and bookings are managed through the Django admin app, and an `is_collapsing` flag hides an unsafe room from listings. A collapsing room also returns a 404 on its detail page, and booking it is blocked.
+
+## Architecture
+
+- **Backend:** Python 3.12 and Django 4.2, with class-based views for listings, room detail and profile, and a function view for booking.
+- **Data model:** `Room` (with the JSON rules, price and image) and `Booking`, which links to a room and optionally to the Django auth user.
+- **Time logic:** kept in a small `apply_time_dilation()` helper that takes a booking and returns the adjusted nights, checkout, warnings and physics. The form validates input, and the view calls the helper before saving.
+- **Database:** PostgreSQL, using `dj-database-url` to read the connection string.
+- **Frontend:** Django templates with Bootstrap and django-crispy-forms.
+- **Static and media files:** WhiteNoise serves static files. Uploaded room images go to AWS S3 when it's configured, and to the local filesystem in development.
+- **Tooling:** uv for dependencies, and Docker with Docker Compose so everyone gets the same environment.
+
+## Deployment
+
+Gunicorn serves the app on Heroku. The `Procfile` has a release step that runs migrations automatically after each deploy,
+and secrets such as `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS` and the AWS settings live in Heroku config vars. The repo
+includes the S3 bucket policy and CORS configuration for the media bucket.
+
+## Working as a team
+
+We wrote user stories for travellers, hosts and admins, and worked through issues and pull requests. The README doubles as the team's reference, with an entity relationship diagram, the reality rules schema, the
+booking calculation worked through step by step, and a developer walkthrough of the night-range validation.
+
+## What I'd improve
+
+- **Tests:** the app has no automated tests yet, and the time-dilation helper and form validation are the obvious first targets.
+- **Validation:** the reality rules JSON isn't validated, so a schema check in the admin would catch mistakes when a room is created.
+- **Duplicated checks:** the min and max night checks exist in both the form and the view, and could live in one place.

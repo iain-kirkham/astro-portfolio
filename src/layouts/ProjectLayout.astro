@@ -1,13 +1,24 @@
 ---
+import { Image } from "astro:assets";
+import ExternalLinkIcon from "@components/ExternalLinkIcon.astro";
 import FormattedDate from "@components/FormattedDate.astro";
+import GitHubIcon from "@components/GitHubIcon.astro";
+import Status from "@components/Status.astro";
 import Tag from "@components/Tag.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { getStatusStyles } from "src/data/chips";
+import type { Project } from "src/data/projects";
+
+interface Props {
+	frontmatter: Project["data"];
+}
 
 const { frontmatter } = Astro.props;
 ---
 
-<BaseLayout pageTitle={frontmatter.title}>
+<BaseLayout
+  pageTitle={frontmatter.title}
+  description={frontmatter.description}
+>
   <article class="py-8">
     <header class="mb-10">
       <h1 class="text-4xl font-extrabold tracking-tight text-balance">
@@ -23,11 +34,7 @@ const { frontmatter } = Astro.props;
           )
         }
         {
-          frontmatter.status && (
-            <span class={getStatusStyles(frontmatter.status)}>
-              {frontmatter.status}
-            </span>
-          )
+          frontmatter.status && <Status status={frontmatter.status} />
         }
       </div>
 
@@ -43,11 +50,7 @@ const { frontmatter } = Astro.props;
                 rel="noopener noreferrer"
                 class="meta flex items-center gap-2 px-3 py-2 rounded-sm bg-accent text-accent-fg no-underline hover:brightness-110 transition"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15,3 21,3 21,9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
+                <ExternalLinkIcon />
                 Live demo
               </a>
             )}
@@ -59,9 +62,7 @@ const { frontmatter } = Astro.props;
                 rel="noopener noreferrer"
                 class="meta flex items-center gap-2 px-3 py-2 rounded-sm border border-border text-fg no-underline hover:border-accent hover:text-accent transition"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                </svg>
+                <GitHubIcon />
                 GitHub
               </a>
             )}
@@ -72,10 +73,21 @@ const { frontmatter } = Astro.props;
       {
         frontmatter.technologies && frontmatter.technologies.length > 0 && (
           <div class="flex flex-wrap gap-2 mt-5">
-            {frontmatter.technologies.map((tech: string) => (
-              <Tag name={tech} />
-            ))}
+            {frontmatter.technologies.map((tech) => <Tag name={tech} />)}
           </div>
+        )
+      }
+
+      {
+        frontmatter.image && (
+          <Image
+            src={frontmatter.image.src}
+            alt={frontmatter.image.alt}
+            widths={[800, 1600]}
+            sizes="(min-width: 56rem) 54rem, 100vw"
+            loading="eager"
+            class="mt-8 w-full rounded-sm border border-border"
+          />
         )
       }
     </header>

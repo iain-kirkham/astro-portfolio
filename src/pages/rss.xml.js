@@ -5,7 +5,7 @@ export async function GET(context) {
 	const posts = await getPosts();
 	return rss({
 		title: "Iain Kirkham | Blog",
-		description: "My developer Journey",
+		description: "My developer journey",
 		site: context.site,
 		items: posts.map((post) => ({
 			title: post.data.title,

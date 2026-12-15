@@ -8,7 +8,10 @@ const posts = await getPosts();
 const pageTitle = "Blog";
 ---
 
-<BaseLayout pageTitle={pageTitle}>
+<BaseLayout
+  pageTitle={pageTitle}
+  description="Notes on AWS, Spring Boot, Rust and testing: project write-ups, problems hit along the way, and takeaways from events."
+>
   <section class="py-12">
     <h1>{pageTitle}</h1>
     <p class="text-muted max-w-2xl">
@@ -17,7 +20,7 @@ const pageTitle = "Blog";
       the problems I hit along the way, and takeaways from events I attend.
     </p>
     <p class="meta mt-4 text-muted">
-      Visitor <VisitorCount client:load />
+      Site visits: <VisitorCount client:load />
     </p>
   </section>
 

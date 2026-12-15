@@ -1,23 +1,32 @@
 ---
 interface Props {
 	href: string;
+	/** Accessible name for the card-wide link. */
+	label: string;
 	class?: string;
 }
 
-const { href, class: className = "" } = Astro.props;
+const { href, label, class: className = "" } = Astro.props;
 ---
 
+<!--
+  The card-wide link is an overlay rather than a wrapping <a>, so slotted
+  content can hold its own links (give them `relative z-10`) without
+  nesting anchors.
+-->
 <li class={`list-none ${className}`}>
-  <a href={href} class="group block h-full no-underline">
-    <div
-      class="relative flex h-full flex-col rounded-sm border border-border bg-surface-2 p-5 transition-colors duration-200 group-hover:border-accent"
-    >
-      <!-- Unsaved-tab dot: the card reads as an editor pane that lights up on focus. -->
-      <span
-        aria-hidden="true"
-        class="absolute right-3 top-3 h-1.5 w-1.5 rounded-full bg-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-      ></span>
-      <slot />
-    </div>
-  </a>
+  <div
+    class="group relative flex h-full flex-col overflow-hidden rounded-sm border border-border bg-surface-2 p-5 transition-colors duration-200 hover:border-accent has-[a:focus-visible]:border-accent"
+  >
+    <a
+      href={href}
+      aria-label={label}
+      class="absolute inset-0 z-0 no-underline"></a>
+    <!-- Unsaved-tab dot: the card reads as an editor pane that lights up on focus. -->
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute right-3 top-3 z-10 h-1.5 w-1.5 rounded-full bg-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+    ></span>
+    <slot />
+  </div>
 </li>
