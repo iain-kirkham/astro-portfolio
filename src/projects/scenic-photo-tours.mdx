@@ -1,0 +1,64 @@
+---
+title: "Scenic Photo Tours"
+description: "A paid client project: a static marketing and booking-info website for a Dublin photography tour business, built with Astro and Tailwind CSS with a partner. Tours and testimonials are content files, so the client can make small edits, even with AI, without hiring a developer."
+publishDate: 2026-08-07
+githubUrl: "https://github.com/iain-kirkham/scenicphototours"
+liveUrl: "https://scenicphototours.vercel.app"
+technologies: ["Astro", "TypeScript", "Tailwind CSS", "Playwright", "Docker"]
+status: "Completed"
+---
+
+## Overview
+
+Scenic Photo Tours is a website for a photography tour business in Dublin, and it shipped to the client. It was a paid
+project that I took on with a partner, Mark Rosevere. We planned the work using agile, and the client gave us good feedback.
+
+The site pre-renders to static HTML, so it can be hosted almost anywhere, and it's deployed on Vercel.
+
+The main design goal was that small edits shouldn't need a developer. Everything that changes lives in content files
+rather than components, and Astro content collections are wired up automatically to the pages. That makes it easy for the
+client to update the site themselves, including by asking an AI assistant to edit the content files.
+
+I also made sure the site works across screen sizes. Mark said I was a pleasure to work with.
+
+## My role
+
+I wrote most of the code (about 86 commits, with Mark contributing about 25) and shared the planning with him. The
+repository was worked through pull requests, with around 30 raised over the life of the project.
+
+## Pages and features
+
+- **Home:** a hero, featured tours, and a list of available tours with season and location.
+- **Tours:** an index of tours, plus one generated page per tour with a hero banner, dates, time, duration, meeting point and a "what to bring" list.
+- **Gallery:** a photo gallery, with images optimised by Astro's image pipeline (Sharp).
+- **Testimonials, About and What to bring:** supporting pages for the client's story and practical advice.
+- **Contact form:** a validated form that posts to a hosted form service. It has a spam honeypot, inline error messages, a disabled button while sending, and a success banner on return.
+- **Tour pre-fill:** the tour dropdown on the contact form is built from the tours collection, and it can be pre-selected with a `?tour=` link from a tour page.
+- **Responsive layout:** designed and checked across screen sizes, not just on desktop.
+
+## Built so the client can edit it
+
+The client isn't a developer, so I treated "how will this be edited?" as a core requirement.
+
+- **Content collections:** tours and testimonials are validated by Zod schemas in `content.config.ts`. A tour is a Markdown file with typed fields for title, subtitle, image, date, time, duration, meeting point and what to bring.
+- **Automatic wiring:** adding a tour file generates its page through a dynamic route, adds it to the tours listing, and adds it to the contact form's dropdown. No other file needs touching.
+- **Safe for AI edits:** because the schema rejects bad fields at build time, a mistaken edit fails the build instead of shipping a broken page. The repo also includes `AGENTS.md` and `CLAUDE.md` so an AI assistant knows how the project is laid out.
+- **Plain-English docs:** the README is written for a non-developer, with a content table, step-by-step SFTP instructions and a list of deployment options.
+
+## Architecture
+
+- **Framework:** Astro 7, pre-rendered to static HTML, with TypeScript.
+- **Styling:** Tailwind CSS 4 with a dark "Twilight Nordic" palette defined once in an `@theme` block, so changing a value updates the whole site.
+- **Content:** Astro content collections for tours (Markdown) and testimonials (JSON).
+- **Code quality:** Biome for formatting and linting.
+- **Hosting:** Vercel, rebuilding on every push, with SFTP and Docker documented as alternatives.
+
+## Testing and delivery
+
+- **End-to-end tests:** Playwright specs cover navigation, the footer, the tours pages and the contact form, including validation errors, clearing an error once it's fixed, the `?tour=` pre-fill and the success banner.
+- **CI:** a GitHub Actions workflow runs the Biome checks, builds the site and runs the Playwright suite on every push and pull request.
+- **Deploy workflow:** a manually triggered workflow repeats the checks and only then uploads the build over SFTP, so a broken build never reaches the client's host.
+
+## Working with the client
+
+We used agile to plan the work, and the site's wireframes are kept in the repo. The client gave us good feedback.

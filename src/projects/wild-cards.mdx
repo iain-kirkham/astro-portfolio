@@ -1,0 +1,47 @@
+---
+title: "Wild Cards"
+description: "A card-matching memory game with a twist: unmatched cards swap places while you play. Built with HTML, CSS and JavaScript as a team in my first group hackathon."
+publishDate: 2026-01-06
+githubUrl: "https://github.com/GiovanniDevs/wild-cards"
+liveUrl: "https://giovannidevs.github.io/wild-cards/"
+technologies: ["JavaScript", "HTML", "CSS", "Bootstrap"]
+status: "Completed"
+---
+
+## Overview
+
+Wild Cards is a single-page memory game. You flip cards to find pairs against a timer, and every so often the unmatched
+cards swap positions, so you can't just memorise the layout.
+
+It was my first group hackathon, built with four teammates in a repository owned by one of them. It's hosted on
+GitHub Pages. My part was about 37 of the repository's commits, plus a share of the roughly 35 pull requests the team
+raised and merged.
+
+## Features
+
+- **Card swapping:** about every 12 seconds, two unmatched face-down cards get a short pulse, then animate into each other's places. The swap pauses once the game is won or the time runs out.
+- **Difficulty levels:** Easy, Medium and Hard give you 1:30, 1:00 or 0:30 on the clock, with a different card back for each level.
+- **Scoring:** the score is the time you have left multiplied by a factor from the difficulty, so harder levels are worth more.
+- **Leaderboard:** the top 10 scores are kept in LocalStorage and sorted by score, with earlier scores winning ties. Each entry shows the player's name, points and difficulty.
+- **Personalised name:** your name is stored in LocalStorage and used in the welcome message and on the win screen.
+- **Sound effects:** 8-bit sounds for matches, wins and losses.
+- **Responsive design:** playable on desktop and mobile, with card-flip animations and a randomised layout each game.
+- **Win and lose screens:** Bootstrap modals with a restart option.
+
+## How it works
+
+- **No framework:** the game is vanilla ES6 JavaScript in one `script.js`, with Bootstrap 5 for layout and modals.
+- **Board:** each game builds the grid from a shuffled set of card faces, then duplicates them into pairs.
+- **Swap loop:** one interval picks two unmatched face-down cards and swaps them in the DOM after an animation. Matched and face-up cards are never eligible.
+- **Timer:** one countdown reads the chosen difficulty and shows a warning style when time is low.
+
+## Fixes and clean-up
+
+- **HTML issues:** I cleaned up problems reported by the W3C HTML checker, and fixed semantic tags such as the footer.
+- **Clean-up:** I removed leftover console logging, preloaded the fonts, fixed the colour variables and deleted a stray Git submodule.
+
+## Working as a team
+
+- **Process:** we used GitHub issues with a user-story template and worked through feature branches and pull requests.
+- **Planning:** the wireframes and colour scheme were agreed up front and are documented in the README.
+- **Quality checks:** the README records the Lighthouse, HTML, CSS and JavaScript validation we ran on the final game.

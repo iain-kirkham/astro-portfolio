@@ -1,0 +1,79 @@
+---
+title: "Mindful Mood Journal"
+description: "A private mood and gratitude journal built with Django and PostgreSQL. Users write daily entries with a mood, a 1–5 rating and up to three gratitude items. It has 79 automated tests, including integration tests against real PostgreSQL containers."
+publishDate: 2026-02-17
+githubUrl: "https://github.com/iain-kirkham/mindful-mood-journal"
+liveUrl: "https://mindful-mood-journal-ca071333a6dc.herokuapp.com/"
+technologies: ["Python", "Django", "PostgreSQL", "Bootstrap", "Docker", "Testcontainers"]
+status: "Completed"
+---
+
+## Overview
+
+Mindful Mood Journal is a calm, distraction-free place for daily reflection. You name your mood, rate your day from 1 to
+5, write a freeform entry, and optionally list up to three things you're grateful for. Over time the entries build into a
+personal record of emotional patterns and good moments. The home page shows a random inspirational quote to set the tone
+before you write.
+
+I built it on my own, and it's deployed on Heroku. It was an exercise in taking a small Django app all the way through
+planning, a tested data model, accessibility and deployment, and it was a stepping stone towards my larger
+[Focus Companion](/projects/mental-health-planner/) project.
+
+## Features
+
+- **Accounts:** sign-up, login and logout with django-allauth, and a navigation bar that changes depending on whether you're signed in.
+- **Journal entries:** create, view, edit and delete entries, each with a date, mood, rating, title and content. Entries can be backdated to catch up on days you missed.
+- **Gratitude items:** up to three short items attached to each entry.
+- **Eight moods:** happy, calm, excited, neutral, anxious, sad, frustrated and stressed, each shown as a colour-coded badge.
+- **Search and pagination:** the entry list is paginated at 10 per page and can be searched by title, content, mood or gratitude item.
+- **Safe deleting:** a confirmation modal, with the button disabled while the request is sent so it can't be double-submitted.
+- **Toast notifications:** colour-coded success and error messages after saving, editing or deleting.
+- **Privacy:** you can only see your own entries. Another user's entry returns a 404, not a permission error, so it doesn't reveal that the entry exists.
+- **Admin:** quotes, entries and users are managed through the Django admin, where entries are searchable by user.
+- **Responsive:** the navigation collapses on mobile and forms go full width on small screens.
+
+## Data model
+
+- **Entry:** belongs to a user, with a date, mood, rating, title and content.
+- **GratitudeItem:** short text attached to an entry.
+- **Quote:** a standalone model for the home page, loaded by a data migration.
+
+The rules are enforced twice, once in Django and again as PostgreSQL `CHECK` constraints. The rating must be between 1 and
+5, the mood must be one of the defined choices, and the title, content and gratitude text can't be empty, so bad data is
+rejected even if it bypasses the app's forms.
+
+## Design
+
+- **Palette:** the UI uses Catppuccin Latte, a warm, low-contrast light theme chosen to feel calm. Every colour is documented in the README, including which role it plays, such as moods, buttons and focus rings.
+- **Typography:** Montserrat, preloaded to reduce layout shift, with Font Awesome icons to hint at actions like search and new entry.
+- **Planning:** wireframes for each screen, and user stories sorted into Must, Should and Could have, tracked on a GitHub project board.
+
+## Architecture
+
+- **Backend:** Python 3.12 and Django 4.2, with class-based views and a form layer that handles the entry plus its gratitude items.
+- **Database:** PostgreSQL, connected through `dj-database-url`, with migrations for the schema, the quote data and the database constraints.
+- **Frontend:** Django templates, Bootstrap 5 and django-crispy-forms, with a little JavaScript for the delete modal and toasts.
+- **Deployment:** Gunicorn on Heroku, with WhiteNoise serving static files. A release step in the `Procfile` runs migrations on every deploy, and secrets are kept in Heroku config vars.
+
+## Testing
+
+- **Automated tests:** 79 tests across models, forms and views, run with Django's test runner.
+- **Real database:** integration tests start PostgreSQL in Docker with Testcontainers, so the database constraints are tested against the real thing and not a mock.
+- **Manual checks:** HTML and CSS validation, WAVE accessibility scans, Lighthouse audits, PEP 8 checks with flake8, JSHint for the JavaScript, and a walkthrough of every user story's acceptance criteria.
+
+## Challenges solved
+
+- **Gratitude boxes missing when editing:** after I added the model constraints, the edit form stopped showing gratitude inputs. I fixed it by counting up to three slots and filling the ones that already exist, then adding blank inputs for the rest.
+- **A Windows-only dependency broke the Heroku build:** `pywin32` isn't available on Linux, so I removed it from `requirements.txt` and the next deploy worked.
+- **Toast manager errors:** toasts sometimes failed with an undefined element on certain pages, which I traced to a stray `appendChild` call and removed.
+
+## Using AI, openly
+
+The README is upfront about how I used AI. I generated a first draft of the user stories from a rough plan, then expanded and rewrote them and added my own. I used the entity relationship diagram to scaffold the models, which I then adjusted. AI also helped with tests and with reducing database queries on search.
+
+## What's next
+
+- **Mood charts:** a trend line of your ratings over time.
+- **Filtering:** by mood and date range.
+- **Dark mode, CSV export and password reset.**
+- **Edit-in-a-modal:** editing an entry without leaving the list.
