@@ -34,6 +34,7 @@ every push. I'm now working on the PPU (the Game Boy's graphics chip) so the emu
 
 ## Testing and tooling
 
+- **Unit tests:** 143 tests that I wrote myself.
 - **Test ROMs:** the headless runner reads each ROM's pass/fail result from the emulated serial port and exits as soon as it appears.
 - **CI:** GitHub Actions runs the test suite on every push.
 - **Trace logs:** each run writes a log in [Game Boy Doctor](https://github.com/robert/gameboy-doctor) format, so I can compare the CPU's state line by line against a known-good emulator to find the first instruction that goes wrong.
