@@ -36,7 +36,7 @@ every push. I'm now working on the PPU (the Game Boy's graphics chip) so the emu
 
 - **Unit tests:** 143 tests that I wrote myself.
 - **Test ROMs:** the headless runner reads each ROM's pass/fail result from the emulated serial port and exits as soon as it appears.
-- **CI:** GitHub Actions runs the test suite on every push.
+- **CI:** GitHub Actions runs the unit tests and the Blargg ROMs with `cargo test`, then Clippy with warnings treated as errors, on every push and pull request.
 - **Trace logs:** each run writes a log in [Game Boy Doctor](https://github.com/robert/gameboy-doctor) format, so I can compare the CPU's state line by line against a known-good emulator to find the first instruction that goes wrong.
 
 <figure>
