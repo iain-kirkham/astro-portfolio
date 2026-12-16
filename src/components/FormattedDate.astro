@@ -1,20 +1,22 @@
 ---
 /**
  * A date as the site displays it everywhere: a machine-readable <time> with
- * a British long-form label ("Fri, 23 May 2025").
+ * a British long-form label ("Fri, 23 May 2025"), or with `short`, just
+ * the month and year ("May 2025").
  */
 interface Props {
 	date: Date;
+	short?: boolean;
 }
 
-const { date } = Astro.props;
+const { date, short = false } = Astro.props;
 
-const label = date.toLocaleDateString("en-GB", {
-	weekday: "short",
-	year: "numeric",
-	month: "long",
-	day: "numeric",
-});
+const label = date.toLocaleDateString(
+	"en-GB",
+	short
+		? { year: "numeric", month: "long" }
+		: { weekday: "short", year: "numeric", month: "long", day: "numeric" },
+);
 ---
 
 <time datetime={date.toISOString()}>{label}</time>

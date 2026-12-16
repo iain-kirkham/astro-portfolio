@@ -1,19 +1,19 @@
 ---
 import ProjectCard from "@components/ProjectCard.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { getProjects } from "src/data/projects";
+import { featuredFirst, getProjects } from "src/data/projects";
 
 // Static: card images are optimised at build (no Images binding at runtime).
 export const prerender = true;
 
-const projects = await getProjects();
+const projects = featuredFirst(await getProjects());
 
 const pageTitle = "Projects";
 ---
 
 <BaseLayout
   pageTitle={pageTitle}
-  description="Projects by Iain Kirkham: a Rust Game Boy emulator, an ADHD-friendly focus app, and a Rust and AWS cloud resume."
+  description="Projects by Iain Kirkham: a Rust Game Boy emulator, a focus app, a cloud resume, and Django, Astro and JavaScript apps from a booking site to a mood journal."
 >
   <section class="py-12">
     <h1>My Projects</h1>
@@ -22,7 +22,7 @@ const pageTitle = "Projects";
       projects.length === 0 ? (
         <p class="text-muted">No projects found yet. Please check back later.</p>
       ) : (
-        <ul class="grid gap-4 sm:grid-cols-2 mt-6">
+        <ul class="grid gap-4 sm:grid-cols-2 mt-6 sm:[&>li:last-child:nth-child(odd)]:col-span-2 sm:[&>li:last-child:nth-child(odd)]:w-[calc(50%-0.5rem)] sm:[&>li:last-child:nth-child(odd)]:justify-self-center">
           {projects.map((project) => (
             <ProjectCard project={project} />
           ))}

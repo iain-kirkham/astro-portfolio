@@ -10,9 +10,11 @@ import type { Project } from "src/data/projects";
 
 interface Props {
 	project: Project;
+	/** Mark featured projects; the home page lists only featured ones, so it turns this off. */
+	showFeatured?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, showFeatured = true } = Astro.props;
 const {
 	title,
 	description,
@@ -22,12 +24,18 @@ const {
 	image,
 	status,
 	publishDate,
+	featured,
+	hideDate,
+	kind,
+	team,
 } = project.data;
+
+const context = [kind, team].filter(Boolean).join(" · ");
 ---
 
 <Card href={project.url} label={title}>
   {
-    image && (
+    image?.card && (
       <Image
         src={image.src}
         alt={image.alt}
@@ -38,19 +46,24 @@ const {
     )
   }
   <div class="flex justify-between items-start gap-3">
-    {
-      publishDate && (
-        <p class="meta text-muted">
-          <FormattedDate date={publishDate} />
-        </p>
-      )
-    }
+    <p class="meta text-muted">
+      {publishDate && !hideDate && <FormattedDate date={publishDate} short />}
+      {
+        showFeatured && featured && (
+          <>
+            {publishDate && !hideDate && " · "}
+            <span class="text-accent">Featured</span>
+          </>
+        )
+      }
+    </p>
     {status && <Status status={status} />}
   </div>
 
   <h3 class="font-sans text-lg font-bold mt-2 text-heading group-hover:text-accent transition-colors">
     {title}
   </h3>
+  {context && <p class="meta mt-1 text-muted">{context}</p>}
   <p class="text-sm text-muted mt-2 mb-4">{description}</p>
 
   {

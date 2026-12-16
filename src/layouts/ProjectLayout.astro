@@ -10,9 +10,17 @@ import type { Project } from "src/data/projects";
 
 interface Props {
 	frontmatter: Project["data"];
+	previous?: Project;
+	next?: Project;
 }
 
-const { frontmatter } = Astro.props;
+const { frontmatter, previous, next } = Astro.props;
+
+const facts = [
+	{ label: "Type", value: frontmatter.kind },
+	{ label: "Team", value: frontmatter.team },
+	{ label: "Duration", value: frontmatter.duration },
+].filter((fact): fact is { label: string; value: string } => !!fact.value);
 ---
 
 <BaseLayout
@@ -27,9 +35,9 @@ const { frontmatter } = Astro.props;
 
       <div class="flex flex-wrap items-center gap-3 mt-3">
         {
-          frontmatter.publishDate && (
+          frontmatter.publishDate && !frontmatter.hideDate && (
             <p class="meta text-muted">
-              <FormattedDate date={frontmatter.publishDate} />
+              <FormattedDate date={frontmatter.publishDate} short />
             </p>
           )
         }
@@ -79,6 +87,19 @@ const { frontmatter } = Astro.props;
       }
 
       {
+        facts.length > 0 && (
+          <dl class="meta mt-6 flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-3">
+            {facts.map((fact) => (
+              <div>
+                <dt class="text-muted">{fact.label}</dt>
+                <dd class="mt-1 text-fg">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+
+      {
         frontmatter.image && (
           <Image
             src={frontmatter.image.src}
@@ -93,5 +114,37 @@ const { frontmatter } = Astro.props;
     </header>
 
     <slot />
+
+    {
+      previous && next && (
+        <nav
+          aria-label="More projects"
+          class="mt-16 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+        >
+          <a
+            href={previous.url}
+            class="group flex flex-col gap-1 no-underline"
+          >
+            <span class="meta text-muted">
+              <span class="text-accent">&larr;</span> Previous project
+            </span>
+            <span class="font-bold text-heading transition-colors group-hover:text-accent">
+              {previous.data.title}
+            </span>
+          </a>
+          <a
+            href={next.url}
+            class="group flex flex-col gap-1 no-underline sm:items-end sm:text-right"
+          >
+            <span class="meta text-muted">
+              Next project <span class="text-accent">&rarr;</span>
+            </span>
+            <span class="font-bold text-heading transition-colors group-hover:text-accent">
+              {next.data.title}
+            </span>
+          </a>
+        </nav>
+      )
+    }
   </article>
 </BaseLayout>
