@@ -8,21 +8,28 @@ export const prerender = true;
 
 export async function getStaticPaths() {
 	const projects = await getProjects();
-	return projects.map((project) => ({
+	// Previous/next wrap around, so every page has both links.
+	return projects.map((project, i) => ({
 		params: { slug: project.id },
-		props: { project },
+		props: {
+			project,
+			previous: projects[(i - 1 + projects.length) % projects.length],
+			next: projects[(i + 1) % projects.length],
+		},
 	}));
 }
 
 interface Props {
 	project: Project;
+	previous: Project;
+	next: Project;
 }
 
-const { project } = Astro.props;
+const { project, previous, next } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<ProjectLayout frontmatter={project.data}>
+<ProjectLayout frontmatter={project.data} previous={previous} next={next}>
     <Prose>
         <Content />
     </Prose>

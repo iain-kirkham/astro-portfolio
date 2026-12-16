@@ -7,6 +7,14 @@ export type Project = CollectionEntry<"projects"> & {
 
 export type ProjectStatus = NonNullable<Project["data"]["status"]>;
 
+/** Featured projects first, otherwise keeping the order they came in. */
+export function featuredFirst(projects: Project[]): Project[] {
+	return [
+		...projects.filter((p) => p.data.featured),
+		...projects.filter((p) => !p.data.featured),
+	];
+}
+
 /**
  * All projects for listing: dated projects newest first, then undated ones
  * alphabetically by title.

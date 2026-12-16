@@ -22,11 +22,6 @@ const { href, label, class: className = "" } = Astro.props;
       href={href}
       aria-label={label}
       class="absolute inset-0 z-0 no-underline"></a>
-    <!-- Unsaved-tab dot: the card reads as an editor pane that lights up on focus. -->
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute right-3 top-3 z-10 h-1.5 w-1.5 rounded-full bg-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-    ></span>
     <slot />
   </div>
 </li>

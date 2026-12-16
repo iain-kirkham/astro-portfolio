@@ -33,8 +33,18 @@ const projects = defineCollection({
 				.object({
 					src: image(),
 					alt: z.string(),
+					/** Set false to keep the image on the project page but off its card. */
+					card: z.boolean().default(true),
 				})
 				.optional(),
+			/** Keep the date for ordering, but don't show it (for on-and-off projects). */
+			hideDate: z.boolean().default(false),
+			/** Shown on the home page, and marked on the projects index. */
+			featured: z.boolean().default(false),
+			/** Quick facts, shown as a strip on the project page. */
+			kind: z.string().optional(),
+			team: z.string().optional(),
+			duration: z.string().optional(),
 			liveUrl: z.url().optional(),
 			githubUrl: z.url().optional(),
 			technologies: z.array(z.string()).optional(),
