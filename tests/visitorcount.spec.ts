@@ -1,32 +1,29 @@
 import { expect, test } from "@playwright/test";
 
-const API_POST_URL = "https://nfx6fa3mni.execute-api.eu-west-2.amazonaws.com/";
-const BLOG_PAGE_URL = "https://iainkirkham.dev/blog";
+// Deliberately not using ./fixtures: this one calls the real API, and adds two
+// to the visitor count per run. The @live tag keeps it out of pull request CI.
+const API_URL = "https://nfx6fa3mni.execute-api.eu-west-2.amazonaws.com/";
 
-test.describe("Blog Page Visitor Count", () => {
-	test("increments visitor count by 1", async ({ page, request }) => {
-		let initialVisitors: number;
-		try {
-			const response = await request.post(API_POST_URL);
-			expect(response.ok()).toBeTruthy();
-			const jsonData = await response.json();
-			initialVisitors = Number(jsonData.visitors);
-			expect(!Number.isNaN(initialVisitors)).toBeTruthy();
-		} catch (error) {
-			console.error("Error fetching initial visitor count:", error);
-			throw error;
-		}
+test("shows a visitor count that goes up", { tag: "@live" }, async ({
+	page,
+	request,
+}) => {
+	const earlier = await request.post(API_URL);
+	expect(earlier.ok()).toBeTruthy();
+	const before = Number((await earlier.json()).visitors);
 
-		// Visit the blog page
-		await page.goto(BLOG_PAGE_URL);
+	const apiResponse = page.waitForResponse(
+		(r) => r.url() === API_URL && r.request().method() === "POST",
+	);
+	await page.goto("https://iainkirkham.dev/blog/");
 
-		// Wait for a short time to allow the increment to happen
-		await page.waitForTimeout(500);
+	const response = await apiResponse;
+	expect(response.ok()).toBeTruthy();
+	const visitors = Number((await response.json()).visitors);
 
-		// Assert that the visitor count has incremented by 1
-		const expectedNewCount = initialVisitors + 1;
-		await expect(page.locator("span[aria-live='polite']")).toHaveText(
-			expectedNewCount.toString(),
-		);
-	});
+	// "Higher", not "one higher": real visitors can arrive in between.
+	expect(visitors).toBeGreaterThan(before);
+	await expect(page.locator("span[aria-live='polite']")).toHaveText(
+		String(visitors),
+	);
 });
