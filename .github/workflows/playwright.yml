@@ -12,6 +12,7 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     # Smoke test against the live site, after a successful deploy (or on demand).
+    # Only @live tests: the rest run against a local build on pull requests.
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v7
@@ -40,7 +41,7 @@ jobs:
         if: steps.playwright-cache.outputs.cache-hit == 'true'
         run: pnpm exec playwright install-deps chromium
       - name: Run Playwright tests
-        run: pnpm exec playwright test
+        run: pnpm exec playwright test --grep @live
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
