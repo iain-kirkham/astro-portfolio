@@ -47,7 +47,7 @@
   // Initial theme is resolved in <head> before first paint (BaseLayout).
   // This only handles the toggle.
   (() => {
-    const setTheme = (dark) => {
+    const setTheme = (dark, { persist = true } = {}) => {
       // Suppress transitions for the swap so colours change instantly.
       const css = document.createElement("style");
       css.appendChild(
@@ -58,7 +58,7 @@
       document.documentElement.classList.toggle("dark", dark);
       // astro-mermaid watches data-theme to redraw diagrams.
       document.documentElement.dataset.theme = dark ? "dark" : "light";
-      localStorage.setItem("theme", dark ? "dark" : "light");
+      if (persist) localStorage.setItem("themeOverride", dark ? "dark" : "light");
 
       // Force a reflow so the suppression applies before it is removed.
       void window.getComputedStyle(css).opacity;
@@ -72,5 +72,14 @@
     document.getElementById("themeToggle")?.addEventListener("click", () => {
       setTheme(!document.documentElement.classList.contains("dark"));
     });
+
+    // Follow the browser/OS colour scheme live, unless the user has picked one.
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", (e) => {
+        if (localStorage.getItem("themeOverride") === null) {
+          setTheme(e.matches, { persist: false });
+        }
+      });
   })();
 </script>
