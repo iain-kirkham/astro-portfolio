@@ -42,3 +42,13 @@ jobs:
         run: pnpm exec cf deploy --prebuilt --dry-run
         env:
           CF_QUIET: 1
+
+      - name: Install Playwright Browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Runs against a local preview of the build above. Tests tagged @live need
+      # the deployed site, so they only run after a deploy (playwright.yml).
+      - name: Browser Tests
+        run: pnpm exec playwright test --grep-invert @live
+        env:
+          BASE_URL: http://127.0.0.1:4321

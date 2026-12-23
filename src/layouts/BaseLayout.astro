@@ -74,16 +74,17 @@ const containerClass = width === "wide" ? "max-w-6xl" : "max-w-4xl";
     {/* Runs before first paint so the page never flashes light. */}
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem("theme");
+        // Only a manual toggle is stored (key "themeOverride"); otherwise
+        // the browser's colour-scheme preference decides.
+        const override = localStorage.getItem("themeOverride");
         const theme =
-          stored ??
+          override ??
           (window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light");
         document.documentElement.classList.toggle("dark", theme === "dark");
         // astro-mermaid reads data-theme to pick the diagram theme.
         document.documentElement.dataset.theme = theme;
-        localStorage.setItem("theme", theme);
       })();
     </script>
   </head>
