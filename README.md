@@ -19,8 +19,6 @@ For backend and infrastructure code, see the [backend repository](https://github
 
 - **Font fallback optimisation (Fontaine):** `FontaineTransform.vite(...)` is configured in `astro.config.mjs` to generate metric-compatible fallbacks (using Arial) and reduce layout shift while custom fonts load.
 - **Efficient font loading:** Fonts are preloaded in `src/layouts/BaseLayout.astro`, and `font-display: swap` is used in `src/styles/global.css`.
-- **Inlining at build time:** `playformInline()` in `astro.config.mjs` inlines eligible assets to reduce extra requests.
-- **Asset minimisation/compression:** `playformCompress()` in `astro.config.mjs` compresses build output for smaller payloads.
 - **Static-first rendering:** Astro's static output keeps runtime JavaScript low by default, with hydration only where needed.
 
 ## Technologies Used

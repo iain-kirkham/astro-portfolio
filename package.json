@@ -23,8 +23,6 @@
 		"@astrojs/rss": "^4.0.20",
 		"@astrojs/sitemap": "^3.7.8",
 		"@astrojs/ts-plugin": "^1.11.1",
-		"@playform/compress": "^0.2.5",
-		"@playform/inline": "^0.1.4",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"astro": "^7.5.1",
